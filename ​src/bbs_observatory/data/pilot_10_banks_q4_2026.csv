@@ -1,0 +1,11 @@
+bank_id,name,ticker,jurisdiction,cohort,primary_filing_source,selection_rationale
+OBS-01,JPMorgan Chase & Co.,JPM,United States (Fed / OCC),G-SIB,SEC EDGAR Form 10-K / Pillar 3,"Global G-SIB benchmark anchor (highest systemic tier, broad trading and commercial exposure)."
+OBS-02,Citigroup Inc.,C,United States (Fed / OCC),G-SIB,SEC EDGAR Form 10-K / Pillar 3 / OCC-Fed Orders,G-SIB with multi-year public risk-governance and data-remediation consent-order tracking.
+OBS-03,Bank of America Corporation,BAC,United States (Fed / OCC),G-SIB,SEC EDGAR Form 10-K / Pillar 3,G-SIB with large HTM securities portfolio and rate-duration sensitivity benchmark.
+OBS-04,UBS Group AG,UBS,Switzerland (FINMA),G-SIB,SEC EDGAR Form 20-F / FINMA Pillar 3,European G-SIB undergoing complex post-Credit Suisse risk-culture and balance-sheet integration.
+OBS-05,Deutsche Bank AG,DB,Germany / Euro Area (ECB SSM),G-SIB,SEC EDGAR Form 20-F / EU Pillar 3,Euro Area G-SIB subject to ECB SSM SREP Pillar 2 governance scrutiny and CRE/corporate exposure.
+OBS-06,Valley National Bancorp,VLY,United States (OCC / Fed),Regional_CRE_Rate,SEC EDGAR Form 10-K / Call Reports,US regional bank ($67B+ assets) with material CRE concentration and active M&A integration.
+OBS-07,"Zions Bancorporation, N.A.",ZION,United States (OCC),Regional_CRE_Rate,SEC EDGAR Form 10-K / Call Reports,US regional bank with commercial/CRE lending profile and uninsured deposit-beta sensitivity.
+OBS-08,KeyCorp,KEY,United States (OCC / Fed),Regional_CRE_Rate,SEC EDGAR Form 10-K / Call Reports,"US regional bank managing interest-rate positioning, capital repositioning, and funding costs."
+OBS-09,Truist Financial Corporation,TFC,United States (Fed / FDIC),Regional_CRE_Rate,SEC EDGAR Form 10-K / Pillar 3,Large US super-regional bank post-restructuring with commercial real estate and deposit mix focus.
+OBS-10,Commerzbank AG,CBK.DE,Germany / Euro Area (ECB SSM),Regional_CRE_Rate,Annual Report / EU Pillar 3 Disclosure,Euro Area SSM-supervised commercial bank providing European mid-tier governance contrast.
