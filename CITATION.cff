@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+title: "BBS-SCJ Global Behavioral Risk Observatory — December 2026 Edition (Unified RC1)"
+message: "If you use this observatory, offline toolkit, or empirical methodology in academic research or supervisory work, please cite it using the metadata below."
+type: software
+version: "2026.12"
+date-released: "2026-12-22"
+doi: "10.5281/zenodo.25060425"
+url: "https://github.com/alikarami-phd/bbs-observatory"
+repository-code: "https://github.com/alikarami-phd/bbs-observatory"
+license: "MIT"
+abstract: >-
+  BBS-SCJ Global Behavioral Risk Observatory (December 2026 Edition / Unified RC1)
+  is an open-source, 100% offline, bilingual (English/Persian) supervisory observatory
+  integrating financial early-warning backtest audits (38 verified scenarios across
+  v5, Combo, and Gradient Boosting), 52 official FDIC enforcement orders (2016-2025)
+  with Link 01 numeric capital self-correction findings, CBLR/FFIEC 002 reporting-form
+  routing, a tamper-evident 9-module organizational self-correction ledger, dual-path
+  offline data ingestion (Excel/Word/CSV/PDF + smart paste), a guided monitoring
+  wizard, and local Web Crypto SHA-256 verification.
+keywords:
+  - "organizational behavior risk"
+  - "banking supervision"
+  - "SupTech"
+  - "early warning system"
+  - "organizational self-correction"
+  - "FDIC enforcement orders"
+  - "financial stability"
+authors:
+  - family-names: "Karami"
+    given-names: "Ali"
+    email: "ali.karami.phd@gmail.com"
+    orcid: "https://orcid.org/0009-0009-7251-4194"
+    affiliation: "Risk Management Department, Central Bank of Iran"
+  - family-names: "Heydarpour"
+    given-names: "Soroush"
+    email: "s.heydarpour@cbi.ir"
+    affiliation: "Risk Management Department, Central Bank of Iran"
+  - family-names: "Mosadegh"
+    given-names: "Fatemeh"
+    email: "f.mosadegh@cbi.ir"
+    affiliation: "Risk Management Department, Central Bank of Iran"

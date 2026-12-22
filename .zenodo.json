@@ -1,0 +1,33 @@
+{
+  "title": "BBS-SCJ Global Behavioral Risk Observatory — December 2026 Edition (Unified RC1)",
+  "upload_type": "software",
+  "version": "v2026.12",
+  "publication_date": "2026-12-22",
+  "access_right": "open",
+  "license": "MIT",
+  "description": "BBS-SCJ Global Behavioral Risk Observatory — December 2026 Edition (Unified RC1). 100% offline, bilingual (English/Persian) interactive Observatory unifying: (1) Financial early-warning audit across 38 verified scenarios (v5, Combo, Gradient Boosting); (2) 52 official FDIC enforcement orders (2016–2025) and Link 01 numeric capital self-correction tracking; (3) Offline Bank Screener with CBLR and FFIEC 002 reporting-form routing; (4) Tamper-evident 9-module organizational self-correction ledger; (5) Dual-path offline data ingestion (Excel/Word/CSV/JSON/PDF + smart paste) and guided monitoring wizard; and (6) RC1 pre-registration calendar and local SHA-256 integrity verifier.",
+  "creators": [
+    {
+      "name": "Karami, Ali",
+      "affiliation": "Central Bank of Iran",
+      "orcid": "0009-0009-7251-4194"
+    },
+    {
+      "name": "Heydarpour, Soroush",
+      "affiliation": "Central Bank of Iran"
+    },
+    {
+      "name": "Mosadegh, Fatemeh",
+      "affiliation": "Central Bank of Iran"
+    }
+  ],
+  "keywords": [
+    "organizational behavior risk",
+    "banking supervision",
+    "SupTech",
+    "early warning system",
+    "organizational self-correction",
+    "FDIC enforcement",
+    "financial stability"
+  ]
+}

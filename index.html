@@ -1,0 +1,2066 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رصدخانهٔ جهانی ریسک رفتار سازمانی | BBS-SCJ Unified RC1</title>
+<style>
+:root{
+  --navy:#0e2a47; --navy-2:#163d64; --teal:#0b7a75; --teal-soft:#e6f4f3;
+  --amber:#b45309; --amber-soft:#fef3c7; --rose:#b91c1c; --rose-soft:#fee2e2;
+  --slate:#475569; --border:#d6e2e8; --bg:#f3f7f9; --card:#ffffff; --ink:#0f2537;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.85 "Vazirmatn","IRANSans",Tahoma,system-ui,-apple-system,sans-serif}
+.wrap{max-width:1180px;width:95%;margin:0 auto}
+header{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border-bottom:4px solid #2dd4bf;padding:20px 0 14px}
+.head-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.badge{display:inline-block;font-size:12px;letter-spacing:.4px;background:rgba(45,212,191,.16);color:#99f6e4;border:1px solid rgba(45,212,191,.35);padding:3px 10px;border-radius:999px;font-weight:700}
+h1{margin:6px 0 4px;font-size:clamp(19px,3vw,26px);font-weight:800}
+.subtitle{margin:0;color:#cbd5e1;font-size:13.5px}
+.meta-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pill{font-size:12px;background:rgba(255,255,255,.1);color:#e2e8f0;padding:3px 10px;border-radius:8px}
+nav.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+nav.tabs button{background:rgba(255,255,255,.09);color:#e2e8f0;border:1px solid rgba(255,255,255,.18);padding:8px 14px;border-radius:10px;cursor:pointer;font:inherit;font-size:13.5px;font-weight:700;transition:.15s}
+nav.tabs button:hover{background:rgba(255,255,255,.18)}
+nav.tabs button.active{background:#fff;color:var(--navy);border-color:#fff}
+main{padding:18px 0 40px}
+.panel{display:none}
+.panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(15,37,55,.04)}
+.card h2{margin:0 0 8px;font-size:17.5px;color:var(--navy)}
+.card h3{margin:0 0 8px;font-size:15px;color:var(--teal)}
+.muted{color:var(--slate);font-size:13px}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:10px;margin:14px 0}
+.kpi{background:#f8fbfc;border:1px solid var(--border);border-top:3px solid var(--teal);border-radius:11px;padding:12px 14px}
+.kpi.warn{border-top-color:var(--amber)}
+.kpi.navy{border-top-color:var(--navy)}
+.kpi span{display:block;font-size:12px;color:var(--slate);font-weight:600}
+.kpi strong{display:block;font-size:21px;color:var(--ink);margin-top:3px;font-variant-numeric:tabular-nums}
+.kpi small{display:block;font-size:11.5px;color:var(--slate);margin-top:2px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:10px;margin:12px 0;align-items:end}
+label{display:block;font-size:12.5px;font-weight:700;color:var(--navy)}
+input,select,textarea{width:100%;margin-top:4px;padding:7px 10px;border:1px solid #bfd0d9;border-radius:8px;font:inherit;font-size:13.5px;background:#fbfdfe;color:var(--ink)}
+input[type=checkbox]{width:auto;margin:0 0 0 6px;vertical-align:middle}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button.btn,label.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--teal);color:#fff;border:1px solid var(--teal);padding:8px 14px;border-radius:9px;cursor:pointer;font:inherit;font-size:13.5px;font-weight:700;text-decoration:none}
+button.btn.sec,label.btn.sec{background:var(--teal-soft);color:var(--navy);border-color:#99d5cf}
+button.btn.dark{background:var(--navy);border-color:var(--navy)}
+button.btn.danger{background:var(--rose-soft);color:var(--rose);border-color:#fca5a5}
+.callout{background:var(--teal-soft);border-right:4px solid var(--teal);padding:11px 14px;border-radius:9px;margin:12px 0;font-size:13.5px}
+.callout.warn{background:var(--amber-soft);border-right-color:var(--amber);color:#78350f}
+.callout.danger{background:var(--rose-soft);border-right-color:var(--rose);color:#7f1d1d}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid #e5eef2;text-align:right;white-space:nowrap}
+th{background:#f1f6f9;color:var(--navy);font-weight:700;position:sticky;top:0}
+tr:hover td{background:#f8fbfc}
+.num{font-variant-numeric:tabular-nums;direction:ltr;text-align:left}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;direction:ltr;font-size:12px;word-break:break-all}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700}
+.tag.ok{background:#d1fae5;color:#065f46}
+.tag.warn{background:#fef3c7;color:#92400e}
+.tag.bad{background:#fee2e2;color:#991b1b}
+.tag.info{background:#e0f2fe;color:#075985}
+.chart-box{background:#fbfdfe;border:1px solid var(--border);border-radius:11px;padding:14px;margin:12px 0;overflow-x:auto}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.roster{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.roster button{background:#eef5f7;color:var(--navy);border:1px solid #c3d6de;padding:6px 11px;border-radius:8px;cursor:pointer;font:inherit;font-size:13px;font-weight:600}
+.roster button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+fieldset{border:0;border-bottom:1px solid #e2ecef;padding:8px 0 14px;margin:8px 0}
+legend{font-weight:800;color:var(--teal);font-size:14px;margin-bottom:6px}
+.status-box{white-space:pre-line;background:var(--teal-soft);border-right:4px solid var(--teal);padding:12px;border-radius:9px;margin-top:12px;font-size:13.5px}
+.toast{position:fixed;bottom:14px;left:14px;max-width:420px;background:var(--navy);color:#fff;padding:10px 15px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.22);font-size:13.5px;z-index:99;display:none}
+.toast.show{display:block}
+.toast.ok{background:#065f46}
+.toast.err{background:#991b1b}
+.modal-bg{position:fixed;inset:0;background:rgba(15,37,55,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal-bg.show{display:flex}
+.modal{background:#fff;border-radius:14px;max-width:440px;width:100%;padding:20px;box-shadow:0 12px 32px rgba(0,0,0,.25)}
+.modal h3{margin:0 0 8px;color:var(--navy)}
+
+.dropzone{border:2px dashed #7fb3bd;background:#f4fafb;border-radius:12px;padding:18px;text-align:center;cursor:pointer;transition:.15s}
+.dropzone.over{background:#dff3f1;border-color:var(--teal)}
+.dropzone strong{display:block;color:var(--navy);font-size:14.5px;margin-bottom:4px}
+.cell-in{width:100%;min-width:78px;padding:4px 6px;border:1px solid #cbd5e1;border-radius:6px;font:inherit;font-size:12.5px;background:#fff}
+
+.card,.callout,.status-box,.two-col>*,.controls>*,.kpi,.dropzone{min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;background:rgba(15,37,55,.07);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere;word-break:break-word;unicode-bidi:embed;direction:ltr;display:inline}
+.wiz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:12px 0}
+.wiz-btn{text-align:right;background:#f8fbfc;border:1.5px solid var(--border);border-radius:11px;padding:12px 14px;cursor:pointer;font:inherit;color:var(--ink);transition:.15s}
+.wiz-btn:hover{border-color:var(--teal);background:var(--teal-soft)}
+.wiz-btn.active{border-color:var(--navy);background:#eef6fa;box-shadow:0 2px 8px rgba(14,42,71,.08)}
+.wiz-btn strong{display:block;color:var(--navy);font-size:14px;margin-bottom:3px}
+.wiz-btn span{display:block;color:var(--slate);font-size:12.5px}
+.step-list{margin:8px 0 0;padding:0 18px 0 0}
+.step-list li{margin-bottom:6px}
+
+.lang-switch{display:inline-flex;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:3px;gap:3px}
+.lang-switch button{background:transparent;color:#e2e8f0;border:0;padding:5px 11px;border-radius:7px;cursor:pointer;font:inherit;font-size:12.5px;font-weight:700;transition:.15s}
+.lang-switch button.active{background:#fff;color:var(--navy)}
+html[dir="ltr"] body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html[dir="ltr"] th,html[dir="ltr"] td,html[dir="ltr"] .wiz-btn{text-align:left}
+html[dir="ltr"] .callout,html[dir="ltr"] .status-box{border-right:0;border-left:4px solid var(--teal)}
+html[dir="ltr"] .callout.warn{border-left-color:var(--amber)}
+html[dir="ltr"] .callout.danger{border-left-color:var(--rose)}
+html[dir="ltr"] .step-list{padding:0 0 0 18px}
+html[dir="ltr"] input[type=checkbox]{margin:0 6px 0 0}
+
+.wiz-input-row{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.wiz-input-row label{flex:1;min-width:0}
+@media (min-width:680px){.wiz-input-row{flex-direction:row;align-items:flex-end}}
+@media print{
+  header nav.tabs,.btn-row,.toast,.modal-bg{display:none!important}
+  .panel{display:block!important}
+  body{background:#fff}
+  .card{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="head-top">
+      <div>
+        <span class="badge" dir="ltr">BBS-SCJ OBSERVATORY • UNIFIED RC1 • 100% OFFLINE</span>
+        <h1 id="hdrTitle">رصدخانهٔ جهانی ریسک رفتار سازمانی در نظام بانکی</h1>
+        <p class="subtitle" id="hdrSub">نسخهٔ یکپارچهٔ آفلاین — تلفیق ستون مالی (v5 / Combo)، ستون احکام نظارتی (4.3 Core / ED&amp;O) و سامانهٔ ۹محوری خوداصلاحی سازمانی</p>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" id="langFa" class="active">فارسی</button>
+          <button type="button" id="langEn">English</button>
+        </div>
+        <div class="meta-pills">
+        <span class="pill" id="pAuthors">نویسندگان: علی کرمی، سروش حیدرپور، فاطمه مصدق</span>
+        <span class="pill" id="pDate">تاریخ قفل مرجع: ۲۱ دسامبر ۲۰۲۶</span>
+        <span class="pill" id="pOffline">بدون نیاز به اینترنت</span>
+        </div>
+      </div>
+    </div>
+    <nav class="tabs" id="mainTabs" role="tablist">
+      <button type="button" class="active" data-tab="t0">۰. راهنمای پایش (چه می‌خواهید بسنجید؟)</button>
+      <button type="button" data-tab="t1">۱. ممیزی مالی (v5 / Combo / GB)</button>
+      <button type="button" data-tab="t2">۲. احکام FDIC و خوداصلاحی (Link 01)</button>
+      <button type="button" data-tab="t3">۳. غربالگر آفلاین بانک و CBLR</button>
+      <button type="button" data-tab="t4">۴. دفتر ۹محوری رفتار سازمانی</button>
+      <button type="button" data-tab="t5">۵. پروتکل RC1 و راستی‌آزمایی هش</button>
+      <button type="button" data-tab="t6" style="border-color:rgba(45,212,191,.75)">۶. ورود هوشمند داده (فایل / پیست)</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- TAB 0: INTERACTIVE MONITORING WIZARD -->
+  <section id="t0" class="panel active">
+    <div class="card">
+      <h2>چه چیزی را می‌خواهید پایش کنید؟</h2>
+      <p class="muted">هدف پایش خود را به زبان ساده بنویسید یا یکی از ۶ سناریوی زیر را انتخاب کنید تا رصدخانه دقیقاً بگوید به چه اطلاعات و فایل‌هایی نیاز دارد، از کجا آن‌ها را تهیه کنید و چگونه وارد نرم‌افزار نمایید.</p>
+      <div class="wiz-input-row">
+        <label><span id="wizLabel">پاسخ شما (مثلاً: «می‌خواهم سلامت مالی یک بانک ایرانی را از صورت مالی کدال بررسی کنم» یا «بررسی خوداصلاحی بعد از حکم نظارتی»)</span>
+          <input type="text" id="wizQuery" placeholder="هدفتان از پایش را اینجا بنویسید و اینتر بزنید...">
+        </label>
+        <button type="button" class="btn" id="wizAsk" style="min-height:38px">دریافت نقشهٔ راه و فایل‌های مورد نیاز</button>
+      </div>
+      <div class="wiz-grid" id="wizChoices">
+        <button type="button" class="wiz-btn active" data-wiz="ir_bank">
+          <strong>۱. پایش سلامت مالی بانک ایرانی</strong>
+          <span>صورت مالی کدال، کفایت سرمایه، NPL و شکنندگی</span>
+        </button>
+        <button type="button" class="wiz-btn" data-wiz="us_bank">
+          <strong>۲. پایش بانک آمریکایی / بین‌المللی</strong>
+          <span>Call Report، تفکیک CBLR و شعب خارجی FFIEC 002</span>
+        </button>
+        <button type="button" class="wiz-btn" data-wiz="self_corr">
+          <strong>۳. پایش خوداصلاحی و رفتار سازمانی</strong>
+          <span>معماری ۹محوری Link 01، احکام نظارتی و ممیزی اسناد</span>
+        </button>
+        <button type="button" class="wiz-btn" data-wiz="audit_cmp">
+          <strong>۴. مقایسهٔ مدل‌های هشدار زودهنگام</strong>
+          <span>ممیزی ۳۸ سناریوی واقعی Combo، v5 و GB</span>
+        </button>
+        <button type="button" class="wiz-btn" data-wiz="fdic_hist">
+          <strong>۵. بررسی پرونده‌های رسمی FDIC</strong>
+          <span>جستجو در ۵۲ حکم واقعی (۲۰۱۶–۲۰۲۵) و پیش‌نگری‌ها</span>
+        </button>
+        <button type="button" class="wiz-btn" data-wiz="hash_rc1">
+          <strong>۶. راستی‌آزمایی اصالت فایل و قفل RC1</strong>
+          <span>بررسی اثر انگشت SHA-256 و تقویم ۱۲فصلی F1</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="card" id="wizOut"></div>
+  </section>
+
+  <!-- TAB 1: FINANCIAL AUDIT -->
+  <section id="t1" class="panel">
+    <div class="card">
+      <h2>ستون اول — ممیزی مقایسه‌ای بازآزمایی مالی (دادهٔ واقعی ۳۸ سناریو)</h2>
+      <p class="muted">تمام اعداد این بخش مستقیماً از جدول ممیزی <code>BBS-5-vs-GB-Audit.csv</code> و گزارش <code>BBS-RC1-FA.pdf</code> بارگذاری شده‌اند. برای مشاهدهٔ اثر ظرفیت بازرسی، افق زمانی و حذف شوک ۲۰۲۳، فیلترها را تغییر دهید.</p>
+      <div class="controls">
+        <label>افق پیش‌بینی (ماه)
+          <select id="fHorizon">
+            <option value="12-18" selected>۱۲ تا ۱۸ ماه (اصلی)</option>
+            <option value="0-6">۰ تا ۶ ماه</option>
+            <option value="0-12">۰ تا ۱۲ ماه</option>
+            <option value="6-12">۶ تا ۱۲ ماه</option>
+            <option value="0-24">۰ تا ۲۴ ماه</option>
+          </select>
+        </label>
+        <label>ظرفیت صف بازرسی
+          <select id="fCap">
+            <option value="5" selected>۵٪ (ظرفیت پایه)</option>
+            <option value="1">۱٪ (فشرده)</option>
+            <option value="0.5">۰٫۵٪ (بسیار فشرده)</option>
+          </select>
+        </label>
+        <label>دورهٔ تصمیم‌گیری (Cohort)
+          <select id="fCohort">
+            <option value="last40" selected>۴۰ فصل کامل آخر (last40)</option>
+            <option value="same38">۳۸ فصل تقویمی مشترک (same38)</option>
+            <option value="decisions2015-24">تصمیم‌های ۲۰۱۵–۲۰۲۴</option>
+          </select>
+        </label>
+        <label style="padding-bottom:8px">
+          <input type="checkbox" id="fNo2023"> حذف ورشکستگی‌های سال ۲۰۲۳
+        </label>
+      </div>
+      <div id="auditKpis" class="kpi-grid"></div>
+      <div class="chart-box" id="auditChart"></div>
+      <div id="auditNote" class="callout"></div>
+    </div>
+
+    <div class="card">
+      <h3>تلاقی حیاتی ظرفیت ۰٫۵٪ — مقایسهٔ نسخهٔ ۴٫۳ (بدون وزن دارایی) و Combo/v5</h3>
+      <div class="two-col">
+        <div class="callout warn">
+          <strong>یافتهٔ بستهٔ RC1 (نسخهٔ 4.3 Core/Watch در ظرفیت ۰٫۵٪):</strong><br>
+          در ۲۰ فصل از ۴۰ فصل (۲۰۱۶–۲۰۲۵) موارد فوری از ظرفیت صف بیشتر شد (۱۹۸ بانک‌ـ‌فصل کسری)، سهم چهار مسیر جدید به صفر رسید و در افق ۱۲ماهه با وجود کشف ۱۸ از ۳۰ ورشکستگی، <strong>پوشش دارایی به ۱٫۳۹٪ سقوط کرد</strong>.
+        </div>
+        <div class="callout">
+          <strong>یافتهٔ ممیزی نسخهٔ ۵ و Combo در ظرفیت ۰٫۵٪:</strong><br>
+          در همین ظرفیت ۰٫۵٪، هر دو مدل <code>Combo</code> و <code>v5</code> در افق ۱۲ماهه ۲۶ از ۳۲ ورشکستگی با <strong>۹۸٫۹۹٪ پوشش دارایی</strong> و در افق ۲۴ماهه ۳۶ از ۴۲ ورشکستگی با <strong>۹۸٫۸۵٪ پوشش دارایی</strong> (در برابر ۴٫۳۳٪ در GB، مقدار p=0.0039) را حفظ کردند.
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>دوره</th><th>افق (ماه)</th><th>ظرفیت</th><th>فیلتر</th><th>رویدادها</th><th>Combo</th><th>v5</th><th>GB</th><th>دارایی v5</th><th>دارایی GB</th><th>p زوجی</th><th>تغییر vs Combo</th></tr>
+          </thead>
+          <tbody id="auditTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: ENFORCEMENT & LINK 01 -->
+  <section id="t2" class="panel">
+    <div class="card">
+      <h2>ستون دوم — پیوند هشدار مالی با احکام واقعی FDIC و خوداصلاحی سرمایه (Link 01)</h2>
+      <div class="kpi-grid">
+        <div class="kpi navy"><span>بازخوانی Core (اصلاح‌شده ≥۹۰ روز)</span><strong>۸۸٫۴۶٪</strong><small>۲۳ از ۲۶ حکم احتیاطی (پس از اصلاح CERT 12501)</small></div>
+        <div class="kpi"><span>بانک‌های دارای شکاف اولیهٔ اهرم</span><strong>۱۲ بانک</strong><small>از ۱۶ حکم دارای هدف عددی اهرم (۴ بانک از ابتدا بالای هدف)</small></div>
+        <div class="kpi"><span>هشدار Core دست‌کم ۹۰ روز قبل</span><strong>۱۱ از ۱۲</strong><small>۹۱٫۶۷٪ پوشش پیشینی در گروه دارای شکاف سرمایه</small></div>
+        <div class="kpi warn"><span>تحقق هدف در مقطع اول</span><strong>۳ از ۱۲</strong><small>۲۵٫۰۰٪ نرخ تحقق اولیه</small></div>
+        <div class="kpi warn"><span>تحقق پایدار در هر دو مقطع</span><strong>۲ از ۱۲</strong><small>۱۶٫۶۷٪ نرخ تحقق دو فصل متوالی</small></div>
+      </div>
+      <div class="chart-box" id="linkFunnel"></div>
+      <div class="callout warn">
+        <strong>یادداشت اصلاح هویت (Link 01):</strong> در بازبینی اسناد رسمی مشخص شد حکم <code>FDIC-24-0063b</code> متعلق به <em>Citizens State Bank</em> در شهر بوفالوی تگزاس (<code>CERT 12501</code>) بوده نه بانک هم‌نام با شناسهٔ <code>15519</code>. جدول زیر دادهٔ اصلی ۵۲ پرونده را با لینک مستقیم PDF رسمی FDIC نمایش می‌دهد و این ردیف را با برچسب اصلاحی نشان داده است.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>جستجو و پالایش ۵۲ پروندهٔ رسمی FDIC ED&amp;O (۲۰۱۶–۲۰۲۵)</h3>
+      <div class="controls">
+        <label>جستجو (نام بانک، ایالت، Docket یا CERT)
+          <input type="text" id="dSearch" placeholder="مثلاً Loyal Trust یا TX یا 1250">
+        </label>
+        <label>موضوع حکم
+          <select id="dTopic">
+            <option value="all">همهٔ موضوعات (۵۲)</option>
+            <option value="prudential">احتیاطی و مالی (۲۶)</option>
+            <option value="BSA">مبارزه با پول‌شویی / BSA</option>
+            <option value="consumer">حمایت از مصرف‌کننده</option>
+            <option value="technology">فناوری</option>
+          </select>
+        </label>
+        <label>نوع حکم
+          <select id="dAction">
+            <option value="all">همه (Consent + PCA)</option>
+            <option value="Consent">حکم توافقی (Consent)</option>
+            <option value="PCA">اقدام اصلاحی فوری (PCA)</option>
+          </select>
+        </label>
+        <label>فیلتر پیش‌نگری Core
+          <select id="dLead">
+            <option value="all">همه</option>
+            <option value="90">حداقل ۹۰ روز پیش‌نگری</option>
+            <option value="180">حداقل ۱۸۰ روز پیش‌نگری</option>
+            <option value="miss">بدون هشدار Core</option>
+          </select>
+        </label>
+      </div>
+      <div class="muted" id="dCount"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>شماره پرونده</th><th>CERT</th><th>بانک</th><th>ایالت</th><th>تاریخ حکم</th><th>نوع</th><th>موضوع</th><th>Core (روز)</th><th>3.4 (روز)</th><th>Watch (روز)</th><th>GB (روز)</th><th>سند رسمی</th></tr>
+          </thead>
+          <tbody id="docketBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: OFFLINE BANK SCREENER -->
+  <section id="t3" class="panel">
+    <div class="card">
+      <h2>غربالگر آفلاین بانک — مسیریابی هوشمند CBLR و FFIEC 002</h2>
+      <p class="muted">این ابزار قواعد تفکیک فرم گزارش‌دهی (کشف‌شده در Rev.2 و تثبیت‌شده در RC1) را به‌صورت آفلاین اجرا می‌کند: شعب بانک‌های خارجی (<code>FFIEC 002</code>) پیش از امتیازدهی جدا می‌شوند، بانک‌های <code>CBLR</code> به‌خاطر نبود <code>RBC1RWAJ</code> جریمه نمی‌شوند و شاخص‌های فرسایش اعتباری و شکنندگی سرمایه ارزیابی می‌گردند.</p>
+      <div class="controls">
+        <label>نام یا کد مستعار بانک<input type="text" id="sName" placeholder="مثلاً BANK-IR-01"></label>
+        <label>نوع فرم گزارش‌دهی
+          <select id="sForm">
+            <option value="domestic">بانک داخلی استاندارد (FFIEC 031/041)</option>
+            <option value="cblr">بانک اجتماعی اهرمی (CBLR / RC-R 31.a)</option>
+            <option value="ffiec002">شعبه/نمایندگی بانک خارجی (FFIEC 002)</option>
+          </select>
+        </label>
+        <label>دارایی کل (میلیون دلار/واحد)<input type="number" step="0.1" id="sAssets" value="1500"></label>
+        <label>نسبت اهرمی ردیف ۱ (٪)<input type="number" step="0.01" id="sLev" value="7.2"></label>
+        <label>نسبت سرمایه موزون RBC1RWAJ (٪ — در CBLR خالی بگذارید)<input type="number" step="0.01" id="sRbc" value="9.5"></label>
+        <label>نسبت مطالبات غیرجاری NPL (٪)<input type="number" step="0.01" id="sNpl" value="4.8"></label>
+        <label>رشد سالانه تسهیلات (٪)<input type="number" step="0.1" id="sLoanG" value="-3.5"></label>
+        <label>بازده دارایی سالانه ROA (٪)<input type="number" step="0.01" id="sRoa" value="-0.45"></label>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn" id="sAdd">افزودن و تحلیل بانک</button>
+        <button type="button" class="btn dark" id="sJumpIngest">ورود هوشمند (Excel / Word / PDF / پیست)</button>
+        <label class="btn sec" for="sCsv">ورود گروهی فایل CSV</label>
+        <input type="file" id="sCsv" accept=".csv" style="display:none">
+        <button type="button" class="btn sec" id="sDemo">بارگذاری ۴ نمونهٔ آموزشی</button>
+        <button type="button" class="btn sec" id="sExport">خروجی CSV نتایج</button>
+        <button type="button" class="btn danger" id="sClear">پاک‌سازی جدول</button>
+      </div>
+      <div id="sSummary" class="kpi-grid"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>بانک</th><th>فرم</th><th>مسیر نظارتی</th><th>دارایی</th><th>اهرم ٪</th><th>NPL ٪</th><th>ROA ٪</th><th>امتیاز ریسک</th><th>وضعیت و پرچم‌ها</th></tr>
+          </thead>
+          <tbody id="sBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: 9-MODULE BEHAVIORAL LEDGER -->
+  <section id="t4" class="panel">
+    <div class="card">
+      <h2>ستون سوم — دفتر عملیاتی ۹محوری خوداصلاحی سازمانی (BBS-SCJ Field 01)</h2>
+      <p class="muted">دارای تمام کنترل‌های ضددستکاری: قفل غیرقابل‌تغییر هدف و تقویم، الزام استقلال بازبین (<code>reviewer ≠ role</code>)، ابطال تأیید در صورت تغییر تعریف سنجه (مانند پروندهٔ SVB) و تاریخچهٔ پیوستهٔ بازبینی‌ها. هیچ داده‌ای به شبکه ارسال نمی‌شود.</p>
+      <div class="btn-row">
+        <button type="button" class="btn" id="bLoadReal">بارگذاری ۴ پروندهٔ علنی مستند (Link 01)</button>
+        <button type="button" class="btn sec" id="bLoadDemo">نمونهٔ ساختگی آموزشی</button>
+        <button type="button" class="btn dark" id="bJumpIngest">ورود هوشمند از فایل یا متن خام</button>
+        <button type="button" class="btn sec" id="bBackup">ذخیرهٔ پشتیبان JSON</button>
+        <label class="btn sec" for="bRestore">بازیابی فایل JSON</label>
+        <input type="file" id="bRestore" accept=".json" style="display:none">
+        <button type="button" class="btn sec" id="bPrint">چاپ گزارش</button>
+        <button type="button" class="btn danger" id="bClear">دفتر تازه</button>
+      </div>
+      <div class="controls">
+        <label>تاریخ برش شواهد (میلادی)<input type="date" id="bAsof"></label>
+        <label>منبع دفتر<input type="text" id="bSource" disabled></label>
+      </div>
+      <div id="bDash" class="kpi-grid"></div>
+      <div class="muted" id="bRates"></div>
+    </div>
+
+    <div class="card">
+      <h3>۱. افزودن هشدار جدید به دفتر مستقل</h3>
+      <p class="muted">در هر خط: <code>کد_یکتا,YYYY-MM-DD,کد_سند</code> (با حروف و ارقام انگلیسی).</p>
+      <textarea id="bLedgerIn" class="mono" rows="2" placeholder="CASE-01,2026-03-01,DOC-01"></textarea>
+      <div class="btn-row"><button type="button" class="btn" id="bAddAlert">افزودن به دفتر مستقل</button></div>
+      <h3>۲. انتخاب پرونده برای ثبت یا ممیزی</h3>
+      <div id="bRoster" class="roster"></div>
+      <p id="bEmpty" class="muted">پرونده‌ای انتخاب نشده است. روی «بارگذاری ۴ پروندهٔ علنی مستند» بزنید یا هشدار جدید ثبت کنید.</p>
+    </div>
+
+    <div class="card" id="bEditor" style="display:none">
+      <h2 id="bWho"></h2>
+      <div class="callout warn">«آگاهی» مستلزم مدرک دریافت توسط نقش مسئول است. تاریخ صدور حکم، ارسال نامه یا تصویب برنامه به‌تنهایی اجرای واقعی اقدام را ثابت نمی‌کند.</div>
+      <div id="bFields"></div>
+      <div class="btn-row">
+        <button type="button" class="btn" id="bRecord">ثبت بازبینی در تاریخچه</button>
+        <button type="button" class="btn sec" id="bUndo">برگشت به آخرین ثبت</button>
+      </div>
+      <div id="bResult" class="status-box"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: UNIFIED RC1 PROTOCOL & HASH VERIFIER -->
+  <section id="t5" class="panel">
+    <div class="two-col">
+      <div class="card">
+        <h2>معماری یکپارچه و تقویم رسمی RC1 / F1</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>شناسه</th><th>سیاست / بازو</th><th>جایگاه در RC1</th></tr></thead>
+            <tbody>
+              <tr><td>A</td><td>BBS-SCJ 3.4</td><td><span class="tag info">معیار مرجع اصلی</span></td></tr>
+              <tr><td>B</td><td>BBS-SCJ 4.3 Core</td><td><span class="tag ok">بازوی اصلی پژوهش</span></td></tr>
+              <tr><td>C</td><td>BBS-SCJ 4.3 Watch</td><td><span class="tag info">بازوی ثانویه</span></td></tr>
+              <tr><td>D</td><td>Discovery 02 Combo</td><td><span class="tag warn">رزروشده (هم‌ارزی در انتظار کد)</span></td></tr>
+              <tr><td>E</td><td>BBS-SCJ 5.0.0-pilot.1</td><td><span class="tag warn">رزروشده + تعهد مستقل FQ3</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 style="margin-top:14px">تقویم مصوب ۱۲ فصل آینده (F1) و تعهد مستقل FQ3</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>رویداد کلیدی</th><th>تاریخ دقیق (میلادی)</th></tr></thead>
+            <tbody>
+              <tr><td>صدور و ثبت هش محلی پیش‌بینی FQ3 (نسخهٔ ۵)</td><td class="num">2026-12-21</td></tr>
+              <tr><td>نخستین گزارش مالی مبنا در سری F1</td><td class="num">2026-12-31</td></tr>
+              <tr><td>نخستین تصمیم آینده‌نگر F1 (تأخیر ۶۰ روزه)</td><td class="num">2027-03-01</td></tr>
+              <tr><td>پنجرهٔ هدف ورشکستگی FQ3 (نسخهٔ ۵)</td><td class="num">2027-12-21 to 2028-06-21</td></tr>
+              <tr><td>آخرین تصمیم از ۱۲ نوبت متوالی F1</td><td class="num">2029-11-29</td></tr>
+              <tr><td>نخستین زمان ارزیابی نهایی احکام (ED&amp;O)</td><td class="num">2031-05-29</td></tr>
+              <tr><td>نخستین زمان ارزیابی نهایی ورشکستگی‌ها</td><td class="num">2032-05-29</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>راستی‌آزمایی آفلاین اثر انگشت فایل‌ها (SHA-256)</h2>
+        <p class="muted">هر فایل از بسته‌های رصدخانه را انتخاب کنید تا اثر انگشت SHA-256 آن مستقیماً در مرورگر (با Web Crypto API و بدون ارسال به شبکه) محاسبه و با دفتر رسمی تطبیق داده شود.</p>
+        <input type="file" id="hFile">
+        <div id="hOut" class="callout" style="margin-top:10px">هنوز فایلی برای بررسی انتخاب نشده است.</div>
+        <h3>دفتر اثر انگشت‌های رسمی ثبت‌شده</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>فایل مرجع</th><th>SHA-256</th></tr></thead>
+            <tbody id="hRegistry"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 6: UNIVERSAL DUAL-PATH INGESTOR -->
+  <section id="t6" class="panel">
+    <div class="card">
+      <h2>مرکز ورود و پالایش هوشمند داده (دو مسیر کاملاً آفلاین)</h2>
+      <p class="muted">داده‌های مالی یا پرونده‌های نظارتی خود را از هر دو مسیر (آپلود مستقیم فایل یا پیست کلی متن خام) وارد کنید. موتور پالایش داخلی به‌طور خودکار اعداد فارسی/عربی را استانداردسازی، جدول‌ها و برچسب‌های فارسی/انگلیسی را استخراج و پیش از ثبت نهایی برای ویرایش نمایش می‌دهد.</p>
+      <div class="controls">
+        <label>مقصد پالایش و ارسال داده
+          <select id="ingMode">
+            <option value="screener" selected>۱. داده‌های مالی و غربالگری بانک‌ها (ارسال به تب ۳ — CBLR / FFIEC 002)</option>
+            <option value="ledger">۲. پرونده‌های خوداصلاحی و احکام نظارتی (ارسال به تب ۴ — دفتر ۹محوری)</option>
+          </select>
+        </label>
+      </div>
+      <div class="two-col">
+        <div class="card" style="margin:0;background:#fbfdfe">
+          <h3>مسیر اول — آپلود مستقیم انواع فایل</h3>
+          <div id="ingDrop" class="dropzone" tabindex="0" role="button" aria-label="انتخاب یا رها کردن فایل">
+            <strong>فایل را اینجا رها کنید یا برای انتخاب کلیک کنید</strong>
+            <span class="muted">پشتیبانی آفلاین: Excel (.xlsx)، Word (.docx)، CSV، TSV، JSON، TXT و PDF متنی استاندارد</span>
+          </div>
+          <input type="file" id="ingFile" accept=".xlsx,.docx,.csv,.tsv,.json,.txt,.pdf,.xml,.html" style="display:none">
+          <div id="ingFileMeta" class="muted" style="margin-top:8px">هنوز فایلی بارگذاری نشده است.</div>
+          <div class="callout warn" style="margin-top:10px;font-size:12.5px">
+            <strong>نکتهٔ فنی PDF:</strong> فایل‌های <code>.xlsx</code>، <code>.docx</code> و <code>.csv</code> به‌طور کامل و آفلاین بازگشایی می‌شوند. اگر فایل PDF شما اسکن‌شده (تصویری) یا دارای فونت فارسی غیراستاندارد بود، متن آن را در باکس روبه‌رو پیست کنید یا از اسکریپت <code>04_Tools/observatory_universal_ingestor.py</code> در بستهٔ پشتیبان استفاده نمایید.
+          </div>
+        </div>
+
+        <div class="card" style="margin:0;background:#fbfdfe">
+          <h3>مسیر دوم — پیست کلی متن یا جدول خام</h3>
+          <textarea id="ingRaw" rows="7" placeholder="متن کامل صورت مالی، جدول کپی‌شده از اکسل/ورد، گزارش نظارتی یا داده‌های کلید-مقدار (فارسی یا انگلیسی) را اینجا پیست کنید..."></textarea>
+          <div class="btn-row">
+            <button type="button" class="btn" id="ingParse">پالایش و استخراج هوشمند</button>
+            <button type="button" class="btn sec" id="ingDemoFin">نمونهٔ متن مالی خام</button>
+            <button type="button" class="btn sec" id="ingDemoLed">نمونهٔ حکم نظارتی خام</button>
+            <button type="button" class="btn danger" id="ingClearRaw">پاک‌سازی</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="ingPreviewCard" style="display:none">
+      <div class="head-top">
+        <h3 style="margin:0">پیش‌نمایش داده‌های پالایش‌شده (قابل ویرایش پیش از ثبت نهایی)</h3>
+        <div class="btn-row" style="margin:0">
+          <button type="button" class="btn" id="ingCommit">تأیید و ارسال به مقصد</button>
+          <button type="button" class="btn sec" id="ingExportJson">خروجی JSON پالایش‌شده</button>
+          <button type="button" class="btn danger" id="ingClearPrev">لغو پیش‌نمایش</button>
+        </div>
+      </div>
+      <div id="ingDiag" class="callout" style="margin-top:10px"></div>
+      <div class="table-wrap" id="ingPreviewWrap"></div>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="modalBg" class="modal-bg">
+  <div class="modal">
+    <h3 id="mTitle">تأیید عملیات</h3>
+    <p id="mText" class="muted"></p>
+    <div class="btn-row" style="justify-content:flex-end">
+      <button type="button" class="btn sec" id="mCancel">انصراف</button>
+      <button type="button" class="btn danger" id="mOk">تأیید</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+const AUDIT_DATA = [{"﻿cohort": "last40", "first_decision": "2016-02-29", "last_decision": "2025-11-29", "months_from": "0", "months_to": "6", "capacity_pct": "5", "failures": "all", "slots_per_method_before_exclusions": "8220", "eligible_events": "30", "both_hit": "23", "v5_only": "2", "gb_only": "0", "both_missed": "5", "paired_p_unadjusted": "0.5", "v5_hits": "25", "v5_asset_pct": "62.27071107", "gb_hits": "23", "gb_asset_pct": "2.653099178", "combo_hits": "25", "combo_asset_pct": "62.27071107", "swaps_vs_combo": "590", "added_target_rows": "0", "lost_target_rows": "0"}, {"﻿cohort": "last40", "first_decision": "2016-02-29", "last_decision": "2025-11-29", "months_from": "0", "months_to": "6", "capacity_pct": "5", "failures": "no_2023", "slots_per_method_before_exclusions": "8220", "eligible_events": "25", "both_hit": "22", "v5_only": "0", "gb_only": "0", "both_missed": "3", "paired_p_unadjusted": "", "v5_hits": "22", "v5_asset_pct": "98.30479814", "gb_hits": "22", "gb_asset_pct": "98.30479814", "combo_hits": "22", "combo_asset_pct": "98.30479814", "swaps_vs_combo": "", "added_target_rows": "", "lost_target_rows": ""}, {"﻿cohort": "last40", "first_decision": "2016-02-29", "last_decision": "2025-11-29", "months_from": "0", "months_to": "6", "capacity_pct": "1", "failures": "all", "slots_per_method_before_exclusions": "1626", "eligible_events": "30", "both_hit": "22", "v5_only": "2", "gb_only": "1", "both_missed": "5", "paired_p_unadjusted": "1", "v5_hits": "24", "v5_asset_pct": "61.36699423", "gb_hits": "23", "gb_asset_pct": "2.653099178", "combo_hits": "24", "combo_asset_pct": "61.36699423", "swaps_vs_combo": "", "added_target_rows": "", "lost_target_rows": ""}, {"﻿cohort": "last40", "first_decision": "2016-02-29", "last_decision": "2025-11-29", "months_from": "0", "months_to": "6", "capacity_pct": "0.5", "failures": "all", "slots_per_method_before_exclusions": "803", "eligible_events": "30", "both_hit": "20", "v5_only": "3", "gb_only": "1", "both_missed": "6", "paired_p_unadjusted": "0.625", "v5_hits": "23", "v5_asset_pct": "61.31662217", "gb_hits": "21", "gb_asset_pct": "1.738024586", "combo_hits": "23", "combo_asset_pct": "61.31662217", "swaps_vs_combo": "", "added_target_rows": "", "lost_target_rows": ""}, {"﻿cohort": "same38", "first_decision": "2015-03-01", "last_decision": "2024-05-30", "months_from": "0", "months_to": "6", "capacity_pct": "5", "failures": "all", "slots_per_method_before_exclusions": "8669", "eligible_events": "31", "both_hit": "25", "v5_only": "2", "gb_only": "0", "both_missed": "4", "paired_p_unadjusted": "0.5", "v5_hits": "27", "v5_asset_pct": "62.27130738", "gb_hits": "25", "gb_asset_pct": "2.640480137", "combo_hits": "27", "combo_asset_pct": "62.27130738", "swaps_vs_combo": "618", "added_target_rows": "0", "lost_target_rows": "0"}, {"﻿cohort": "same38", "first_decision": "2015-03-01", "last_decision": "2024-05-30", "months_from": "0", "months_to": "6", "capacity_pct": "5", "failures": "no_2023", "slots_per_method_before_exclusions": "8669", "eligible_events": "26", "both_hit": "24", "v5_only": "0", "gb_only": "0", "both_missed": "2", "paired_p_unadjusted": "", "v5_hits": "24", "v5_asset_pct": "98.62680903", "gb_hits": "24", "gb_asset_pct": "98.62680903", "combo_hits": "24", "combo_asset_pct": "98.62680903", "swaps_vs_combo": "", "added_target_rows": "", "lost_target_rows": ""}, {"﻿cohort": "decisions2015-24", "first_decision": "2015-03-01", "last_decision": "2024-11-29", "months_from": "0", "months_to": "6", "capacity_pct": "5", "failures": "all", "slots_per_method_before_exclusions": "8952", "eligible_events": "32", "both_hit": "25", "v5_only": "2", "gb_only": "0", "both_missed": "5", "paired_p_unadjusted": "0.5", "v5_hits": "27", "v5_asset_pct": "62.26572856", "gb_hits": "25", "gb_asset_pct": "2.640243579", "combo_hits": "27", "combo_asset_pct": "62.26572856", "swaps_vs_combo": "638", "added_target_rows": "0", "lost_target_rows": "0"}, {"﻿cohort": "decisions2015-24", "first_decision": "2015-03-01", "last_decision": "2024-11-29", "months_from": "0", "months_to": "6", "capacity_pct": "5", "failures": "no_2023", "slots_per_method_before_exclusions": "8952", "eligible_events": "27", "both_hit": "24", "v5_only": "0", "gb_only": "0", "both_missed": "3", "paired_p_unadjusted": "", "v5_hits": "24", "v5_asset_pct": "98.29642752", "gb_hits": "24", "gb_asset_pct": "98.29642752", "combo_hits": "24", "combo_asset_pct": "98.29642752", "swaps_vs_combo": "", "added_target_rows": "", "lost_target_rows": ""}, {"﻿cohort": "last40", "first_decision": "2015-08-29", "last_decision": "2025-05-30", "months_from": "0", "months_to": "12", "capacity_pct": "5", "failures": "all", "slots_per_method_before_exclusions": "8583", "eligible_events": "32", "both_hit": "27", "v5_only": "1", "gb_only": "1", "both_missed": "3", "paired_p_unadjusted": "1", "v5_hits": "28", "v5_asset_pct": "99.93071668", "gb_hits": "28", "gb_asset_pct": "65.39323426", "combo_hits": "29", "combo_asset_pct": "99.95600523", "swaps_vs_combo": "614", "added_target_rows": "0", "lost_target_rows": "1"}, {"﻿cohort": "last40", "first_decision": "2015-08-29", "last_decision": "2025-05-30", "months_from": "0", "months_to": "12", "capacity_pct": "5", "failures": "no_2023", "slots_per_method_before_exclusions": "8583", "eligible_events": "27", "both_hit": "24", "v5_only": "0", "gb_only": "1", "both_missed": "2", "paired_p_unadjusted": "1", "v5_hits": "24", "v5_asset_pct": "98.38049626", "gb_hits": "25", "gb_asset_pct": "98.61323927", "combo_hits": "24", "combo_asset_pct": "98.38049626", "swaps_vs_combo": "", "added_target_rows": "", "lost_target_rows": ""}, {"﻿cohort": "last40", "first_decision": "2015-08-29", "last_decision": "2025-05-30", "months_from": "0", "months_to": "12", "capacity_pct": "1", "failures": "all", "slots_per_method_before_exclusions": "1698", "eligible_events": "32", "both_hit": "24", "v5_only": "3", "gb_only": "0", "both_missed": "5", "paired_p_unadjusted": "0.25", "v5_hits": "27", "v5_asset_pct": "99.03395049", "gb_hits": "24", "gb_asset_pct": "1.788187632", "combo_hits": "27", "combo_asset_pct": "99.03395049", "swaps_vs_combo": "", "added_target_rows": "", "lost_target_rows": ""}, {"﻿cohort": "last40", "first_decision": "2015-08-29", "last_decision": "2025-05-30", "months_from": "0", "months_to": "12", "capacity_pct": "0.5", "failures": "all", "slots_per_method_before_exclusions": "839", "eligible_events": "32", "both_hit": "22", "v5_only": "4", "gb_only": "1", "both_missed": "5", "paired_p_unadjusted": "0.375", "v5_hits": "26", "v5_asset_pct": "98.99036648", "gb_hits": "23", "gb_asset_pct": "1.775797558", "combo_hits": "26", "combo_asset_pct": "98.99036648", "swaps_vs_combo": "", "added_target_rows": "", "lost_target_rows": ""}, {"﻿cohort": "same38", "first_decision": "2015-03-01", "last_decision": "2024-05-30", "months_from": "0", "months_to": "12", "capacity_pct": "5", "failures": "all", "slots_per_method_before_exclusions": "8669", "eligible_events": "32", "both_hit": "27", "v5_only": "1", "gb_only": "1", "both_missed": "3", "paired_p_unadjusted": "1", "v5_hits": "28", "v5_asset_pct": "99.93067599", "gb_hits": "28", "gb_asset_pct": "65.37291244", "combo_hits": "29", "combo_asset_pct": "99.9559794", "swaps_vs_combo": "618", "added_target_rows": "0", "lost_target_rows": "1"}, {"﻿cohort": "same38", "first_decision": "2015-03-01", "last_decision": "2024-05-30", "months_from": "0", "months_to": "12", "capacity_pct": "5", "failures": "no_2023", "slots_per_method_before_exclusions": "8669", "eligible_events": "27", "both_hit": "24", "v5_only": "0", "gb_only": "1", "both_missed": "2", "paired_p_unadjusted": "1", "v5_hits": "24", "v5_asset_pct": "98.3447365", "gb_hits": "25", "gb_asset_pct": "98.58261864", "combo_hits": "24", "combo_asset_pct": "98.3447365", "swaps_vs_combo": "", "added_target_rows": "", "lost_target_rows": ""}, {"﻿cohort": "decisions2015-24", "first_decision": "2015-03-01", "last_decision": "2024-11-29", "months_from": "0", "months_to": "12", "capacity_pct": "5", "failures": "all", "slots_per_method_before_exclusions": "8952", "eligible_events": "32", "both_hit": "27", "v5_only": "1", "gb_only": "1", "both_missed": "3", "paired_p_unadjusted": "1", "v5_hits": "28", "v5_asset_pct": "99.93067599", "gb_hits": "28", "gb_asset_pct": "65.37291244", "combo_hits": "29", "combo_asset_pct": "99.9559794", "swaps_vs_combo": "638", "added_target_rows": "0", "lost_target_rows": "1"}, {"﻿cohort": "decisions2015-24", "first_decision": "2015-03-01", "last_decision": "2024-11-29", "months_from": "0", "months_to": "12", "capacity_pct": "5", "failures": "no_2023", "slots_per_method_before_exclusions": "8952", "eligible_events": "27", "both_hit": "24", "v5_only": "0", "gb_only": "1", "both_missed": "2", "paired_p_unadjusted": "1", "v5_hits": "24", "v5_asset_pct": "98.3447365", "gb_hits": "25", "gb_asset_pct": "98.58261864", "combo_hits": "24", "combo_asset_pct": "98.3447365", "swaps_vs_combo": "", "added_target_rows": "", "lost_target_rows": ""}, {"﻿cohort": "last40", "first_decision": "2015-08-29", "last_decision": "2025-05-30", "months_from": "6", "months_to": "12", "capacity_pct": "5", "failures": "all", "slots_per_method_before_exclusions": "8583", "eligible_events": "30", "both_hit": "22", "v5_only": "4", "gb_only": "0", "both_missed": "4", "paired_p_unadjusted": "0.125", "v5_hits": "26", "v5_asset_pct": "99.9306784", "gb_hits": "22", "gb_asset_pct": "2.618794004", "combo_hits": "27", "combo_asset_pct": "99.95598093", "swaps_vs_combo": "614", "added_target_rows": "0", "lost_target_rows": "1"}, {"﻿cohort": "last40", "first_decision": "2015-08-29", "last_decision": "2025-05-30", "months_from": "6", "months_to": "12", "capacity_pct": "5", "failures": "no_2023", "slots_per_method_before_exclusions": "8583", "eligible_events": "25", "both_hit": "22", "v5_only": "0", "gb_only": "0", "both_missed": "3", "paired_p_unadjusted": "", "v5_hits": "22", "v5_asset_pct": "98.3468959", "gb_hits": "22", "gb_asset_pct": "98.3468959", "combo_hits": "22", "combo_asset_pct": "98.3468959", "swaps_vs_combo": "", "added_target_rows": "", "lost_target_rows": ""}, {"﻿cohort": "last40", "first_decision": "2015-08-29", "last_decision": "2025-05-30", "months_from": "6", "months_to": "12", "capacity_pct": "1", "failures": "all", "slots_per_method_before_exclusions": "1698", "eligible_events": "30", "both_hit": "21", "v5_only": "4", "gb_only": "0", "both_missed": "5", "paired_p_unadjusted": "0.125", "v5_hits": "25", "v5_asset_pct": "99.03341679", "gb_hits": "21", "gb_asset_pct": "1.72153239", "combo_hits": "25", "combo_asset_pct": "99.03341679", "swaps_vs_combo": "", "added_target_rows": "", "lost_target_rows": ""}, {"﻿cohort": "last40", "first_decision": "2015-08-29", "last_decision": "2025-05-30", "months_from": "6", "months_to": "12", "capacity_pct": "0.5", "failures": "all", "slots_per_method_before_exclusions": "839", "eligible_events": "30", "both_hit": "17", "v5_only": "4", "gb_only": "2", "both_missed": "7", "paired_p_unadjusted": "0.6875", "v5_hits": "21", "v5_asset_pct": "97.83864705", "gb_hits": "19", "gb_asset_pct": "1.516938165", "combo_hits": "21", "combo_asset_pct": "97.83864705", "swaps_vs_combo": "", "added_target_rows": "", "lost_target_rows": ""}, {"﻿cohort": "same38", "first_decision": "2015-03-01", "last_decision": "2024-05-30", "months_from": "6", "months_to": "12", "capacity_pct": "5", "failures": "all", "slots_per_method_before_exclusions": "8669", "eligible_events": "30", "both_hit": "22", "v5_only": "4", "gb_only": "0", "both_missed": "4", "paired_p_unadjusted": "0.125", "v5_hits": "26", "v5_asset_pct": "99.93065902", "gb_hits": "22", "gb_asset_pct": "2.59156425", "combo_hits": "27", "combo_asset_pct": "99.95596862", "swaps_vs_combo": "618", "added_target_rows": "0", "lost_target_rows": "1"}, {"﻿cohort": "same38", "first_decision": "2015-03-01", "last_decision": "2024-05-30", "months_from": "6", "months_to": "12", "capacity_pct": "5", "failures": "no_2023", "slots_per_method_before_exclusions": "8669", "eligible_events": "25", "both_hit": "22", "v5_only": "0", "gb_only": "0", "both_missed": "3", "paired_p_unadjusted": "", "v5_hits": "22", "v5_asset_pct": "98.3293575", "gb_hits": "22", "gb_asset_pct": "98.3293575", "combo_hits": "22", "combo_asset_pct": "98.3293575", "swaps_vs_combo": "", "added_target_rows": "", "lost_target_rows": ""}, {"﻿cohort": "decisions2015-24", "first_decision": "2015-03-01", "last_decision": "2024-11-29", "months_from": "6", "months_to": "12", "capacity_pct": "5", "failures": "all", "slots_per_method_before_exclusions": "8952", "eligible_events": "30", "both_hit": "22", "v5_only": "4", "gb_only": "0", "both_missed": "4", "paired_p_unadjusted": "0.125", "v5_hits": "26", "v5_asset_pct": "99.93065902", "gb_hits": "22", "gb_asset_pct": "2.59156425", "combo_hits": "27", "combo_asset_pct": "99.95596862", "swaps_vs_combo": "638", "added_target_rows": "0", "lost_target_rows": "1"}, {"﻿cohort": "decisions2015-24", "first_decision": "2015-03-01", "last_decision": "2024-11-29", "months_from": "6", "months_to": "12", "capacity_pct": "5", "failures": "no_2023", "slots_per_method_before_exclusions": "8952", "eligible_events": "25", "both_hit": "22", "v5_only": "0", "gb_only": "0", "both_missed": "3", "paired_p_unadjusted": "", "v5_hits": "22", "v5_asset_pct": "98.3293575", "gb_hits": "22", "gb_asset_pct": "98.3293575", "combo_hits": "22", "combo_asset_pct": "98.3293575", "swaps_vs_combo": "", "added_target_rows": "", "lost_target_rows": ""}, {"﻿cohort": "last40", "first_decision": "2015-03-01", "last_decision": "2024-11-29", "months_from": "12", "months_to": "18", "capacity_pct": "5", "failures": "all", "slots_per_method_before_exclusions": "8952", "eligible_events": "30", "both_hit": "22", "v5_only": "4", "gb_only": "0", "both_missed": "4", "paired_p_unadjusted": "0.125", "v5_hits": "26", "v5_asset_pct": "99.93208311", "gb_hits": "22", "gb_asset_pct": "25.15077832", "combo_hits": "26", "combo_asset_pct": "99.93208311", "swaps_vs_combo": "638", "added_target_rows": "0", "lost_target_rows": "0"}, {"﻿cohort": "last40", "first_decision": "2015-03-01", "last_decision": "2024-11-29", "months_from": "12", "months_to": "18", "capacity_pct": "5", "failures": "no_2023", "slots_per_method_before_exclusions": "8952", "eligible_events": "25", "both_hit": "20", "v5_only": "1", "gb_only": "0", "both_missed": "4", "paired_p_unadjusted": "1", "v5_hits": "21", "v5_asset_pct": "97.6383964", "gb_hits": "20", "gb_asset_pct": "97.37459731", "combo_hits": "21", "combo_asset_pct": "97.6383964", "swaps_vs_combo": "", "added_target_rows": "", "lost_target_rows": ""}, {"﻿cohort": "last40", "first_decision": "2015-03-01", "last_decision": "2024-11-29", "months_from": "12", "months_to": "18", "capacity_pct": "1", "failures": "all", "slots_per_method_before_exclusions": "1772", "eligible_events": "30", "both_hit": "15", "v5_only": "5", "gb_only": "2", "both_missed": "8", "paired_p_unadjusted": "0.453125", "v5_hits": "20", "v5_asset_pct": "97.72780963", "gb_hits": "17", "gb_asset_pct": "1.680771395", "combo_hits": "20", "combo_asset_pct": "97.72780963", "swaps_vs_combo": "", "added_target_rows": "", "lost_target_rows": ""}, {"﻿cohort": "last40", "first_decision": "2015-03-01", "last_decision": "2024-11-29", "months_from": "12", "months_to": "18", "capacity_pct": "0.5", "failures": "all", "slots_per_method_before_exclusions": "877", "eligible_events": "30", "both_hit": "8", "v5_only": "7", "gb_only": "4", "both_missed": "11", "paired_p_unadjusted": "0.548828125", "v5_hits": "15", "v5_asset_pct": "75.22829276", "gb_hits": "12", "gb_asset_pct": "1.561137966", "combo_hits": "15", "combo_asset_pct": "75.22829276", "swaps_vs_combo": "", "added_target_rows": "", "lost_target_rows": ""}, {"﻿cohort": "same38", "first_decision": "2015-03-01", "last_decision": "2024-05-30", "months_from": "12", "months_to": "18", "capacity_pct": "5", "failures": "all", "slots_per_method_before_exclusions": "8669", "eligible_events": "28", "both_hit": "20", "v5_only": "4", "gb_only": "0", "both_missed": "4", "paired_p_unadjusted": "0.125", "v5_hits": "24", "v5_asset_pct": "99.93202227", "gb_hits": "20", "gb_asset_pct": "25.08372938", "combo_hits": "24", "combo_asset_pct": "99.93202227", "swaps_vs_combo": "618", "added_target_rows": "0", "lost_target_rows": "0"}, {"﻿cohort": "same38", "first_decision": "2015-03-01", "last_decision": "2024-05-30", "months_from": "12", "months_to": "18", "capacity_pct": "5", "failures": "no_2023", "slots_per_method_before_exclusions": "8669", "eligible_events": "23", "both_hit": "18", "v5_only": "1", "gb_only": "0", "both_missed": "4", "paired_p_unadjusted": "1", "v5_hits": "19", "v5_asset_pct": "97.56254176", "gb_hits": "18", "gb_asset_pct": "97.29026945", "combo_hits": "19", "combo_asset_pct": "97.56254176", "swaps_vs_combo": "", "added_target_rows": "", "lost_target_rows": ""}, {"﻿cohort": "decisions2015-24", "first_decision": "2015-03-01", "last_decision": "2024-11-29", "months_from": "12", "months_to": "18", "capacity_pct": "5", "failures": "all", "slots_per_method_before_exclusions": "8952", "eligible_events": "30", "both_hit": "22", "v5_only": "4", "gb_only": "0", "both_missed": "4", "paired_p_unadjusted": "0.125", "v5_hits": "26", "v5_asset_pct": "99.93208311", "gb_hits": "22", "gb_asset_pct": "25.15077832", "combo_hits": "26", "combo_asset_pct": "99.93208311", "swaps_vs_combo": "638", "added_target_rows": "0", "lost_target_rows": "0"}, {"﻿cohort": "decisions2015-24", "first_decision": "2015-03-01", "last_decision": "2024-11-29", "months_from": "12", "months_to": "18", "capacity_pct": "5", "failures": "no_2023", "slots_per_method_before_exclusions": "8952", "eligible_events": "25", "both_hit": "20", "v5_only": "1", "gb_only": "0", "both_missed": "4", "paired_p_unadjusted": "1", "v5_hits": "21", "v5_asset_pct": "97.6383964", "gb_hits": "20", "gb_asset_pct": "97.37459731", "combo_hits": "21", "combo_asset_pct": "97.6383964", "swaps_vs_combo": "", "added_target_rows": "", "lost_target_rows": ""}, {"﻿cohort": "last40", "first_decision": "2014-08-29", "last_decision": "2024-05-30", "months_from": "0", "months_to": "24", "capacity_pct": "5", "failures": "all", "slots_per_method_before_exclusions": "9330", "eligible_events": "42", "both_hit": "33", "v5_only": "5", "gb_only": "0", "both_missed": "4", "paired_p_unadjusted": "0.0625", "v5_hits": "38", "v5_asset_pct": "99.88167368", "gb_hits": "33", "gb_asset_pct": "26.70875861", "combo_hits": "38", "combo_asset_pct": "99.88167368", "swaps_vs_combo": "661", "added_target_rows": "0", "lost_target_rows": "1"}, {"﻿cohort": "last40", "first_decision": "2014-08-29", "last_decision": "2024-05-30", "months_from": "0", "months_to": "24", "capacity_pct": "5", "failures": "no_2023", "slots_per_method_before_exclusions": "9330", "eligible_events": "37", "both_hit": "32", "v5_only": "1", "gb_only": "0", "both_missed": "4", "paired_p_unadjusted": "1", "v5_hits": "33", "v5_asset_pct": "97.95482097", "gb_hits": "32", "gb_asset_pct": "97.32176021", "combo_hits": "33", "combo_asset_pct": "97.95482097", "swaps_vs_combo": "", "added_target_rows": "", "lost_target_rows": ""}, {"﻿cohort": "last40", "first_decision": "2014-08-29", "last_decision": "2024-05-30", "months_from": "0", "months_to": "24", "capacity_pct": "1", "failures": "all", "slots_per_method_before_exclusions": "1847", "eligible_events": "42", "both_hit": "29", "v5_only": "7", "gb_only": "0", "both_missed": "6", "paired_p_unadjusted": "0.015625", "v5_hits": "36", "v5_asset_pct": "98.85337273", "gb_hits": "29", "gb_asset_pct": "25.6662724", "combo_hits": "36", "combo_asset_pct": "98.85337273", "swaps_vs_combo": "", "added_target_rows": "", "lost_target_rows": ""}, {"﻿cohort": "last40", "first_decision": "2014-08-29", "last_decision": "2024-05-30", "months_from": "0", "months_to": "24", "capacity_pct": "0.5", "failures": "all", "slots_per_method_before_exclusions": "914", "eligible_events": "42", "both_hit": "27", "v5_only": "9", "gb_only": "0", "both_missed": "6", "paired_p_unadjusted": "0.00390625", "v5_hits": "36", "v5_asset_pct": "98.85337273", "gb_hits": "27", "gb_asset_pct": "4.328454779", "combo_hits": "36", "combo_asset_pct": "98.85337273", "swaps_vs_combo": "", "added_target_rows": "", "lost_target_rows": ""}, {"﻿cohort": "same38", "first_decision": "2015-03-01", "last_decision": "2024-05-30", "months_from": "0", "months_to": "24", "capacity_pct": "5", "failures": "all", "slots_per_method_before_exclusions": "8669", "eligible_events": "34", "both_hit": "25", "v5_only": "5", "gb_only": "0", "both_missed": "4", "paired_p_unadjusted": "0.0625", "v5_hits": "30", "v5_asset_pct": "99.8788041", "gb_hits": "25", "gb_asset_pct": "24.93133776", "combo_hits": "30", "combo_asset_pct": "99.8788041", "swaps_vs_combo": "618", "added_target_rows": "0", "lost_target_rows": "1"}, {"﻿cohort": "same38", "first_decision": "2015-03-01", "last_decision": "2024-05-30", "months_from": "0", "months_to": "24", "capacity_pct": "5", "failures": "no_2023", "slots_per_method_before_exclusions": "8669", "eligible_events": "29", "both_hit": "24", "v5_only": "1", "gb_only": "0", "both_missed": "4", "paired_p_unadjusted": "1", "v5_hits": "25", "v5_asset_pct": "96.53803495", "gb_hits": "24", "gb_asset_pct": "95.46642498", "combo_hits": "25", "combo_asset_pct": "96.53803495", "swaps_vs_combo": "", "added_target_rows": "", "lost_target_rows": ""}];
+const DOCKET_DATA = [{"docket": "FDIC-16-0025-PCAS", "cert": "9499", "issued": "2016-05-17", "action": "PCA", "topic": "prudential", "bank": "Civis Bank", "state": "TN", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t0000002Z6f3AAC?operationContext=S1#page=2", "anchor": "2016-02-25", "anchor_kind": "letter", "bbs34": 353.0, "core": 353.0, "watch": 353.0, "gb": 353.0, "rf": 353.0, "z": 353.0}, {"docket": "FDIC-16-0128b", "cert": "35456", "issued": "2016-10-05", "action": "Consent", "topic": "BSA", "bank": "1st Colonial Community Bank", "state": "NJ", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t0000002Z3p3AAC?operationContext=S1#page=1", "anchor": "2016-10-05", "anchor_kind": "stipulation", "bbs34": 311.0, "core": 311.0, "watch": 311.0, "gb": null, "rf": null, "z": null}, {"docket": "FDIC-16-0247b", "cert": "26467", "issued": "2016-12-13", "action": "Consent", "topic": "prudential", "bank": "Sage Bank", "state": "MA", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t0000002Z3saAAC?operationContext=S1#page=1", "anchor": "2016-12-08", "anchor_kind": "stipulation", "bbs34": 197.0, "core": 197.0, "watch": 197.0, "gb": 288.0, "rf": 288.0, "z": 288.0}, {"docket": "FDIC-16-0227b", "cert": "20504", "issued": "2016-12-16", "action": "Consent", "topic": "BSA", "bank": "Ameris Bank", "state": "GA", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t0000002Z3q9AAC?operationContext=S1#page=1", "anchor": "2016-12-13", "anchor_kind": "stipulation", "bbs34": null, "core": null, "watch": null, "gb": null, "rf": null, "z": null}, {"docket": "FDIC-16-0187b", "cert": "21292", "issued": "2016-12-19", "action": "Consent", "topic": "BSA", "bank": "PeoplesSouth Bank", "state": "GA", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t0000002Z3qBAAS?operationContext=S1#page=1", "anchor": "2016-12-08", "anchor_kind": "stipulation", "bbs34": null, "core": 294.0, "watch": 294.0, "gb": null, "rf": null, "z": null}, {"docket": "FDIC-16-0181b", "cert": "9846", "issued": "2016-12-20", "action": "Consent", "topic": "BSA", "bank": "Branch Banking and Trust Company", "state": "NC", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t0000002Z3qCAAS?operationContext=S1#page=1", "anchor": "2016-12-20", "anchor_kind": "stipulation", "bbs34": null, "core": null, "watch": null, "gb": null, "rf": null, "z": null}, {"docket": "FDIC-17-0026PCAS", "cert": "58302", "issued": "2017-02-24", "action": "PCA", "topic": "prudential", "bank": "First NBC Bank", "state": "LA", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t0000002Z3s9AAC?operationContext=S1#page=1", "anchor": "2017-02-09", "anchor_kind": "letter", "bbs34": 361.0, "core": 361.0, "watch": 361.0, "gb": 361.0, "rf": 361.0, "z": 87.0}, {"docket": "FDIC-17-0106b", "cert": "26816", "issued": "2017-07-12", "action": "Consent", "topic": "prudential", "bank": "Liberty Bank Inc", "state": "UT", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t0000002Z6IOAA0?operationContext=S1#page=1", "anchor": "2017-07-10", "anchor_kind": "stipulation", "bbs34": null, "core": null, "watch": null, "gb": 317.0, "rf": 317.0, "z": 225.0}, {"docket": "FDIC-17-0107b", "cert": "58037", "issued": "2017-08-16", "action": "Consent", "topic": "prudential", "bank": "California Business Bank", "state": "CA", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t0000002Z6JhAAK?operationContext=S1#page=1", "anchor": "2017-08-14", "anchor_kind": "stipulation", "bbs34": null, "core": 260.0, "watch": 260.0, "gb": null, "rf": null, "z": null}, {"docket": "FDIC-17-0100b", "cert": "1250", "issued": "2017-08-31", "action": "Consent", "topic": "prudential", "bank": "Gunnison Valley Bank", "state": "UT", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t0000002Z6KlAAK?operationContext=S1#page=1", "anchor": "2017-08-17", "anchor_kind": "stipulation", "bbs34": 183.0, "core": 183.0, "watch": 183.0, "gb": 275.0, "rf": 275.0, "z": 275.0}, {"docket": "FDIC-17-173b", "cert": "19755", "issued": "2017-11-06", "action": "Consent", "topic": "prudential", "bank": "South Lafourche Bank & Trust Company", "state": "LA", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t0000002Z6KCAA0?operationContext=S1#page=1", "anchor": "2017-11-01", "anchor_kind": "stipulation", "bbs34": 342.0, "core": 342.0, "watch": 342.0, "gb": 342.0, "rf": 342.0, "z": 69.0}, {"docket": "FDIC-17-0136b", "cert": "149", "issued": "2017-11-14", "action": "Consent", "topic": "prudential", "bank": "Bank of Hazlehurst", "state": "GA", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t0000002Z6KLAA0?operationContext=S1#page=1", "anchor": "2017-11-13", "anchor_kind": "stipulation", "bbs34": 168.0, "core": 168.0, "watch": 168.0, "gb": 168.0, "rf": 168.0, "z": 168.0}, {"docket": "FDIC-18-0128b", "cert": "9155", "issued": "2018-09-24", "action": "Consent", "topic": "BSA", "bank": "Countybank", "state": "SC", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t00000037a2jAAA?operationContext=S1#page=1", "anchor": "2018-09-20", "anchor_kind": "stipulation", "bbs34": null, "core": null, "watch": null, "gb": null, "rf": null, "z": null}, {"docket": "FDIC-18-0114b", "cert": "1705", "issued": "2018-10-02", "action": "Consent", "topic": "BSA", "bank": "Mountain Valley Bank", "state": "TN", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t0000003tAi5AAE?operationContext=S1#page=1", "anchor": "2018-09-27", "anchor_kind": "stipulation", "bbs34": 215.0, "core": 215.0, "watch": null, "gb": null, "rf": null, "z": null}, {"docket": "FDIC-18-0153pcas", "cert": "1250", "issued": "2018-10-02", "action": "PCA", "topic": "prudential", "bank": "Gunnison Valley Bank", "state": "UT", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t0000003jUzuAAE?operationContext=S1#page=1", "anchor": "2018-03-26", "anchor_kind": "exam_report", "bbs34": 307.0, "core": 307.0, "watch": 307.0, "gb": 307.0, "rf": 307.0, "z": 307.0}, {"docket": "FDIC-18-0154b", "cert": "58537", "issued": "2018-10-10", "action": "Consent", "topic": "BSA", "bank": "FirstCity Bank of Commerce", "state": "FL", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t00000037a2yAAA?operationContext=S1#page=1", "anchor": "2018-10-09", "anchor_kind": "stipulation", "bbs34": null, "core": null, "watch": null, "gb": 133.0, "rf": null, "z": 315.0}, {"docket": "FDIC-18-0161b", "cert": "30428", "issued": "2018-10-18", "action": "Consent", "topic": "BSA", "bank": "Century Savings Bank", "state": "NJ", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t00000037a2zAAA?operationContext=S1#page=1", "anchor": "2018-10-17", "anchor_kind": "stipulation", "bbs34": null, "core": null, "watch": null, "gb": null, "rf": null, "z": null}, {"docket": "FDIC-18-0187b", "cert": "1250", "issued": "2018-12-12", "action": "Consent", "topic": "BSA", "bank": "Gunnison Valley Bank", "state": "UT", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t0000003jVJaAAM?operationContext=S1#page=1", "anchor": "2018-12-11", "anchor_kind": "stipulation", "bbs34": 196.0, "core": 196.0, "watch": 196.0, "gb": 286.0, "rf": 196.0, "z": 286.0}, {"docket": "FDIC-18-0212 PCAS", "cert": "21090", "issued": "2019-01-11", "action": "PCA", "topic": "prudential", "bank": "Fort Gibson State Bank", "state": "OK", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t0000003tQ8hAAE?operationContext=S1#page=1", "anchor": "2018-12-18", "anchor_kind": "letter", "bbs34": 135.0, "core": 135.0, "watch": 43.0, "gb": 226.0, "rf": 43.0, "z": 43.0}, {"docket": "FDIC-19-0033b", "cert": "9719", "issued": "2019-06-06", "action": "Consent", "topic": "consumer", "bank": "Oxford Bank", "state": "MI", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t0000005C9xzAAC?operationContext=S1#page=1", "anchor": "2019-06-03", "anchor_kind": "stipulation", "bbs34": null, "core": null, "watch": null, "gb": null, "rf": null, "z": null}, {"docket": "FDIC-19-0059b", "cert": "6800", "issued": "2019-07-15", "action": "Consent", "topic": "BSA", "bank": "First Neighborhood Bank", "state": "WV", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t0000005lvqwAAA?operationContext=S1#page=1", "anchor": "2019-06-26", "anchor_kind": "stipulation", "bbs34": null, "core": null, "watch": null, "gb": null, "rf": null, "z": null}, {"docket": "FDIC-19-0091b", "cert": "57379", "issued": "2019-07-25", "action": "Consent", "topic": "prudential", "bank": "Independence Bank", "state": "RI", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t0000005mBY5AAM?operationContext=S1#page=1", "anchor": "2019-07-25", "anchor_kind": "stipulation", "bbs34": null, "core": null, "watch": null, "gb": null, "rf": 330.0, "z": 330.0}, {"docket": "FDIC-19-0111b", "cert": "18265", "issued": "2019-09-24", "action": "Consent", "topic": "prudential", "bank": "Ericson State Bank", "state": "NE", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t0000006XxmTAAS?operationContext=S1#page=1", "anchor": "2019-09-23", "anchor_kind": "stipulation", "bbs34": 207.0, "core": 207.0, "watch": 207.0, "gb": 207.0, "rf": 207.0, "z": 207.0}, {"docket": "FDIC-19-0141b", "cert": "57585", "issued": "2020-01-07", "action": "Consent", "topic": "BSA", "bank": "Golden State Bank", "state": "CA", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t0000007cPeTAAU?operationContext=S1#page=1", "anchor": "2019-12-17", "anchor_kind": "stipulation", "bbs34": 131.0, "core": 39.0, "watch": 39.0, "gb": null, "rf": null, "z": 312.0}, {"docket": "FDIC-20-0016b", "cert": "13450", "issued": "2020-05-06", "action": "Consent", "topic": "prudential", "bank": "The Fowler State Bank", "state": "KS", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t000000CWrqqAAD?operationContext=S1#page=1", "anchor": "2020-04-29", "anchor_kind": "stipulation", "bbs34": 251.0, "core": 251.0, "watch": 251.0, "gb": 251.0, "rf": 251.0, "z": 251.0}, {"docket": "FDIC-20-0007b", "cert": "15009", "issued": "2020-05-26", "action": "Consent", "topic": "prudential", "bank": "Towanda State Bank", "state": "KS", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t000000CWsZ2AAL?operationContext=S1#page=1", "anchor": "2020-05-14", "anchor_kind": "stipulation", "bbs34": 362.0, "core": 362.0, "watch": 362.0, "gb": 179.0, "rf": 271.0, "z": 179.0}, {"docket": "FDIC-20-0112b", "cert": "34888", "issued": "2020-10-08", "action": "Consent", "topic": "BSA", "bank": "Parke Bank", "state": "NJ", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t000000W9gOuAAJ?operationContext=S1#page=1", "anchor": "2020-10-08", "anchor_kind": "stipulation", "bbs34": null, "core": null, "watch": null, "gb": null, "rf": 314.0, "z": null}, {"docket": "FDIC-20-0125b", "cert": "8120", "issued": "2020-12-02", "action": "Consent", "topic": "consumer", "bank": "Magnolia Bank", "state": "KY", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t000000IDQwnAAH?operationContext=S1#page=1", "anchor": "2020-12-01", "anchor_kind": "stipulation", "bbs34": null, "core": null, "watch": null, "gb": null, "rf": 277.0, "z": 277.0}, {"docket": "FDIC-20-0140b", "cert": "26708", "issued": "2020-12-03", "action": "Consent", "topic": "prudential", "bank": "Spectra Bank", "state": "TX", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t000000IEJCLAA5?operationContext=S1#page=1", "anchor": "2020-12-02", "anchor_kind": "stipulation", "bbs34": 278.0, "core": 278.0, "watch": 278.0, "gb": 278.0, "rf": 278.0, "z": 278.0}, {"docket": "FDIC-21-0017b", "cert": "30241", "issued": "2021-08-09", "action": "Consent", "topic": "prudential", "bank": "First Savanna Savings Bank", "state": "IL", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t000000SHi6xAAD?operationContext=S1#page=1", "anchor": "2021-08-09", "anchor_kind": "stipulation", "bbs34": 345.0, "core": 253.0, "watch": 345.0, "gb": 253.0, "rf": 345.0, "z": 345.0}, {"docket": "FDIC-21-0067b", "cert": "26816", "issued": "2021-09-17", "action": "Consent", "topic": "consumer", "bank": "Liberty Bank Inc", "state": "UT", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t000000UQHjAAAX?operationContext=S1#page=1", "anchor": "2021-09-17", "anchor_kind": "stipulation", "bbs34": 292.0, "core": 200.0, "watch": 292.0, "gb": 292.0, "rf": 292.0, "z": 292.0}, {"docket": "FDIC-21-0066b", "cert": "5568", "issued": "2021-10-06", "action": "Consent", "topic": "prudential", "bank": "Herring Bank", "state": "TX", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t000000UyTWBAA3?operationContext=S1#page=1", "anchor": "2021-10-04", "anchor_kind": "stipulation", "bbs34": null, "core": null, "watch": null, "gb": null, "rf": null, "z": null}, {"docket": "FDIC-21-0078b", "cert": "22460", "issued": "2021-11-08", "action": "Consent", "topic": "prudential", "bank": "Monterey County Bank", "state": "CA", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t000000WB2erAAD?operationContext=S1#page=1", "anchor": "2021-11-03", "anchor_kind": "stipulation", "bbs34": 344.0, "core": 252.0, "watch": 344.0, "gb": null, "rf": null, "z": null}, {"docket": "FDIC-21-0103b", "cert": "2289", "issued": "2021-12-28", "action": "Consent", "topic": "consumer", "bank": "Commodore Bank", "state": "OH", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t000000Xa0uSAAR?operationContext=S1#page=1", "anchor": "2021-12-22", "anchor_kind": "stipulation", "bbs34": 302.0, "core": 121.0, "watch": 121.0, "gb": null, "rf": null, "z": null}, {"docket": "FDIC-22-0023b", "cert": "34606", "issued": "2022-04-25", "action": "Consent", "topic": "consumer", "bank": "American Bank of Oklahoma", "state": "OK", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t000000aFyh0AAC?operationContext=S1#page=1", "anchor": "2022-04-20", "anchor_kind": "stipulation", "bbs34": 330.0, "core": 147.0, "watch": 147.0, "gb": null, "rf": null, "z": null}, {"docket": "FDIC-22-0030b", "cert": "57034", "issued": "2022-06-09", "action": "Consent", "topic": "BSA", "bank": "Oxford University Bank", "state": "MS", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t000000c7jp1AAA?operationContext=S1#page=1", "anchor": "", "anchor_kind": "unavailable", "bbs34": null, "core": null, "watch": null, "gb": null, "rf": null, "z": null}, {"docket": "FDIC-22-0041b", "cert": "34998", "issued": "2022-06-17", "action": "Consent", "topic": "BSA", "bank": "First IC Bank", "state": "GA", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t000000c8AF9AAM?operationContext=S1#page=1", "anchor": "2022-06-06", "anchor_kind": "stipulation", "bbs34": null, "core": null, "watch": null, "gb": null, "rf": null, "z": null}, {"docket": "FDIC-22-0106b", "cert": "5602", "issued": "2022-10-24", "action": "Consent", "topic": "prudential", "bank": "Union State Bank", "state": "AL", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069t000000e72NBAAY?operationContext=S1#page=1", "anchor": "2022-10-20", "anchor_kind": "stipulation", "bbs34": 329.0, "core": 329.0, "watch": 329.0, "gb": 329.0, "rf": 329.0, "z": 147.0}, {"docket": "FDIC-23-0028b", "cert": "59182", "issued": "2023-09-11", "action": "Consent", "topic": "BSA", "bank": "Loyal Trust Bank", "state": "GA", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/0693d00000AAhY7AAL?operationContext=S1#page=1", "anchor": "2023-08-16", "anchor_kind": "stipulation", "bbs34": null, "core": 13.0, "watch": 13.0, "gb": null, "rf": null, "z": 286.0}, {"docket": "FDIC-23-0034b", "cert": "19744", "issued": "2023-09-19", "action": "Consent", "topic": "BSA", "bank": "Citizens Bank & Trust Company of Vivian", "state": "LA", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/0693d00000AAi3OAAT?operationContext=S1#page=1", "anchor": "2023-09-18", "anchor_kind": "stipulation", "bbs34": 294.0, "core": 294.0, "watch": 294.0, "gb": null, "rf": 294.0, "z": null}, {"docket": "FDIC-23-0044b", "cert": "34697", "issued": "2023-09-20", "action": "Consent", "topic": "consumer", "bank": "WEX Bank", "state": "UT", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/0693d00000AAfvHAAT?operationContext=S1#page=1", "anchor": "2023-09-19", "anchor_kind": "stipulation", "bbs34": 295.0, "core": null, "watch": 295.0, "gb": 295.0, "rf": 295.0, "z": 295.0}, {"docket": "FDIC-23-0036b", "cert": "5568", "issued": "2023-10-24", "action": "Consent", "topic": "technology", "bank": "Herring Bank", "state": "TX", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/0693d00000AejcPAAR?operationContext=S1#page=1", "anchor": "2023-10-23", "anchor_kind": "stipulation", "bbs34": null, "core": null, "watch": null, "gb": null, "rf": null, "z": null}, {"docket": "FDIC-23-0069b", "cert": "9189", "issued": "2023-11-30", "action": "Consent", "topic": "BSA", "bank": "Brighton Bank", "state": "TN", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/0693d00000B0lKXAAZ?operationContext=S1#page=1", "anchor": "2023-11-29", "anchor_kind": "stipulation", "bbs34": null, "core": null, "watch": null, "gb": null, "rf": null, "z": 274.0}, {"docket": "FDIC-24-0026b", "cert": "12013", "issued": "2024-05-29", "action": "Consent", "topic": "prudential", "bank": "Union County Savings Bank", "state": "NJ", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/0693d00000Dl3YkAAJ?operationContext=S1#page=1", "anchor": "2024-05-28", "anchor_kind": "stipulation", "bbs34": 365.0, "core": 365.0, "watch": 365.0, "gb": null, "rf": 365.0, "z": 365.0}, {"docket": "FDIC-24-0063b", "cert": "15519", "issued": "2024-09-09", "action": "Consent", "topic": "prudential", "bank": "Citizens State Bank", "state": "TX", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069SJ00000AsEprYAF?operationContext=S1#page=1", "anchor": "2024-09-03", "anchor_kind": "stipulation", "bbs34": null, "core": null, "watch": null, "gb": null, "rf": null, "z": null}, {"docket": "FDIC-24-0064b", "cert": "12506", "issued": "2024-09-09", "action": "Consent", "topic": "prudential", "bank": "Industry State Bank", "state": "TX", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069SJ00000Aro14YAB?operationContext=S1#page=1", "anchor": "2024-09-03", "anchor_kind": "stipulation", "bbs34": 285.0, "core": 285.0, "watch": 285.0, "gb": null, "rf": 11.0, "z": 285.0}, {"docket": "FDIC-24-0065b", "cert": "3195", "issued": "2024-09-09", "action": "Consent", "topic": "prudential", "bank": "Fayetteville Bank", "state": "TX", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069SJ00000ArKCeYAN?operationContext=S1#page=1", "anchor": "2024-09-03", "anchor_kind": "stipulation", "bbs34": 285.0, "core": 285.0, "watch": 285.0, "gb": null, "rf": 285.0, "z": 285.0}, {"docket": "FDIC-24-0075b", "cert": "57348", "issued": "2024-11-25", "action": "Consent", "topic": "BSA", "bank": "SouthEast Bank", "state": "TN", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069SJ00000HyRIIYA3?operationContext=S1#page=1", "anchor": "2024-11-25", "anchor_kind": "stipulation", "bbs34": 270.0, "core": 270.0, "watch": null, "gb": 270.0, "rf": null, "z": null}, {"docket": "FDIC-25-0022b", "cert": "29430", "issued": "2025-03-20", "action": "Consent", "topic": "prudential", "bank": "Compass Savings Bank", "state": "PA", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069SJ00000UFfzHYAT?operationContext=S1#page=1", "anchor": "2025-03-20", "anchor_kind": "stipulation", "bbs34": 294.0, "core": 294.0, "watch": 111.0, "gb": null, "rf": 294.0, "z": 111.0}, {"docket": "FDIC-25-0072b", "cert": "11446", "issued": "2025-08-15", "action": "Consent", "topic": "BSA", "bank": "Unity Bank of Mississippi", "state": "MS", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069SJ00000m8pzOYAQ?operationContext=S1#page=1", "anchor": "2025-08-14", "anchor_kind": "stipulation", "bbs34": 259.0, "core": 259.0, "watch": 259.0, "gb": null, "rf": null, "z": null}, {"docket": "FDIC-25-0046b", "cert": "28708", "issued": "2025-08-18", "action": "Consent", "topic": "prudential", "bank": "GSL Savings Bank", "state": "NJ", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069SJ00000m8JtIYAU?operationContext=S1#page=1", "anchor": "2025-08-12", "anchor_kind": "stipulation", "bbs34": 170.0, "core": 170.0, "watch": 170.0, "gb": null, "rf": null, "z": null}, {"docket": "FDIC-25-0134b", "cert": "58088", "issued": "2025-11-04", "action": "Consent", "topic": "prudential", "bank": "SouthPoint Bank", "state": "AL", "doc": "https://orders.fdic.gov/sfc/servlet.shepherd/document/download/069SJ00000w0Iy3YAE?operationContext=S1#page=1", "anchor": "2025-11-03", "anchor_kind": "stipulation", "bbs34": 248.0, "core": 340.0, "watch": 340.0, "gb": 340.0, "rf": 340.0, "z": 248.0}];
+const OFFICIAL_HASHES = [
+  {name:'data/FQ3.csv (v5 forecast table)', hash:'d52045fa64ba7d75137b96adf811a2833d9b957668b47fc3cd68e8acdd9d20bd'},
+  {name:'BBS-4.3.zip (parent software)', hash:'f80360eb35358b6ba708a89f8cc97c67489877ffa37f296e96cd6e095a36416a'},
+  {name:'Original 64-file v5 private archive', hash:'467ad6c578fcec9f8584543365cd4df8f0929237ca5b64c4bfd8e355a7108476'},
+  {name:'RC1 MODELS.sha256', hash:'45e014ab1911ba5a4f9932ec18d2ff953fdee6236b267eddfca7e96d75185f17'},
+  {name:'v5 Supplement 1 Protocol', hash:'d7c0d74341c8a21bf248a04f9e9bd57c548fd92df275e12971b99ed060df8e9a'},
+  {name:'BBS-43-Preregistration.md (earlier)', hash:'c672c3214a7fae63c9685520409f6e871ac0f5c8545750dee02039ee4f30dcbb'}
+];
+
+const $=id=>document.getElementById(id);
+let toastTimer=null;
+function showToast(msg,cls=''){
+  const t=$('toast');t.textContent=msg;t.className='toast show'+(cls?' '+cls:'');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.className='toast',3800);
+}
+let modalCb=null;
+function askConfirm(title,text,cb){
+  $('mTitle').textContent=title;$('mText').textContent=text;modalCb=cb;$('modalBg').classList.add('show');
+}
+$('mCancel').addEventListener('click',()=>{$('modalBg').classList.remove('show');modalCb=null});
+$('mOk').addEventListener('click',()=>{$('modalBg').classList.remove('show');if(modalCb){const fn=modalCb;modalCb=null;fn()}});
+
+// Tabs
+document.querySelectorAll('#mainTabs button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('#mainTabs button').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('main .panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    $(btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ================= TAB 1: AUDIT =================
+function renderAudit(){
+  const [mf,mt]=$('fHorizon').value.split('-');
+  const cap=$('fCap').value;
+  const cohort=$('fCohort').value;
+  const no23=$('fNo2023').checked?'no_2023':'all';
+  let match=AUDIT_DATA.find(r=>r.cohort===cohort&&r.months_from===mf&&r.months_to===mt&&r.capacity_pct===cap&&r.failures===no23);
+  let fallback=false;
+  if(!match){
+    match=AUDIT_DATA.find(r=>r.cohort==='last40'&&r.months_from===mf&&r.months_to===mt&&r.capacity_pct===cap&&r.failures===no23)
+      || AUDIT_DATA.find(r=>r.months_from===mf&&r.months_to===mt&&r.capacity_pct===cap)
+      || AUDIT_DATA[25];
+    fallback=true;
+  }
+  const ev=+match.eligible_events;
+  const pct=(v)=>ev?((100*v/ev).toFixed(2)+'٪'):'—';
+  const v5h=+match.v5_hits, cbh=+match.combo_hits, gbh=+match.gb_hits;
+  const v5a=(+match.v5_asset_pct).toFixed(2)+'٪', gba=(+match.gb_asset_pct).toFixed(2)+'٪';
+  const pval=match.paired_p_unadjusted?Number(match.paired_p_unadjusted).toFixed(4):'— (بدون اختلاف)';
+  const swaps=match.swaps_vs_combo||'—';
+  const added=match.added_target_rows!==''?match.added_target_rows:'—';
+  const lost=match.lost_target_rows!==''?match.lost_target_rows:'—';
+
+  $('auditKpis').innerHTML=`
+    <div class="kpi"><span>کشف Combo (مرجع ساده)</span><strong>${cbh} از ${ev}</strong><small>${pct(cbh)} | دارایی: ${(+match.combo_asset_pct).toFixed(2)}٪</small></div>
+    <div class="kpi navy"><span>کشف نسخهٔ ۵ (v5)</span><strong>${v5h} از ${ev}</strong><small>${pct(v5h)} | دارایی: ${v5a}</small></div>
+    <div class="kpi warn"><span>کشف Gradient Boosting</span><strong>${gbh} از ${ev}</strong><small>${pct(gbh)} | دارایی: ${gba}</small></div>
+    <div class="kpi"><span>آزمون زوجی دقیق (p)</span><strong class="num">${pval}</strong><small>فقط v5: ${match.v5_only} | فقط GB: ${match.gb_only}</small></div>
+    <div class="kpi warn"><span>جابه‌جایی v5 نسبت به Combo</span><strong class="num">${swaps}</strong><small>هدف اضافه‌شده: ${added} | ازدست‌رفته: ${lost}</small></div>
+  `;
+
+  // Inline SVG bar chart
+  const bars=[
+    {label:'Combo — بازخوانی تعدادی', val:ev?(100*cbh/ev):0, color:'#0b7a75'},
+    {label:'v5 — بازخوانی تعدادی', val:ev?(100*v5h/ev):0, color:'#0e2a47'},
+    {label:'GB — بازخوانی تعدادی', val:ev?(100*gbh/ev):0, color:'#b45309'},
+    {label:'v5 / Combo — پوشش دارایی', val:+match.v5_asset_pct, color:'#0f766e'},
+    {label:'GB — پوشش دارایی', val:+match.gb_asset_pct, color:'#d97706'}
+  ];
+  let svg=`<svg viewBox="0 0 720 220" width="100%" style="max-width:720px;display:block;margin:auto;font-family:inherit">`;
+  bars.forEach((b,i)=>{
+    const y=18+i*40, w=Math.max(2, b.val*4.3);
+    svg+=`<text x="710" y="${y+16}" text-anchor="end" font-size="12.5" fill="#0f2537" font-weight="700">${b.label}</text>`;
+    svg+=`<rect x="75" y="${y}" width="430" height="22" rx="6" fill="#eaf1f4"/>`;
+    svg+=`<rect x="${75+(430-w)}" y="${y}" width="${w}" height="22" rx="6" fill="${b.color}"/>`;
+    svg+=`<text x="66" y="${y+16}" text-anchor="end" font-size="12.5" fill="#0f2537" font-weight="700">${b.val.toFixed(2)}%</text>`;
+  });
+  svg+=`</svg>`;
+  $('auditChart').innerHTML=svg;
+
+  $('auditNote').innerHTML=(fallback?'<strong>توجه:</strong> برای این ترکیب دقیق فیلترها، نزدیک‌ترین ردیف موجود در جدول ممیزی (<code>'+match.cohort+' / '+match.failures+'</code>) نمایش داده شده است. ':'')
+    +`دورهٔ انتخاب‌شده: <code>${match.first_decision}</code> تا <code>${match.last_decision}</code> | جایگاه‌های هر مدل: <strong>${match.slots_per_method_before_exclusions}</strong> | کشف مشترک v5 و GB: <strong>${match.both_hit}</strong> | هر دو ازدست‌رفته: <strong>${match.both_missed}</strong>.`;
+
+  // Render full table
+  $('auditTableBody').innerHTML=AUDIT_DATA.map(r=>`<tr>
+    <td>${r.cohort}</td><td class="num">${r.months_from}–${r.months_to}</td><td class="num">${r.capacity_pct}%</td>
+    <td>${r.failures==='all'?'همه':'بدون ۲۰۲۳'}</td><td class="num">${r.eligible_events}</td>
+    <td class="num"><strong>${r.combo_hits}</strong></td><td class="num">${r.v5_hits}</td><td class="num">${r.gb_hits}</td>
+    <td class="num">${(+r.v5_asset_pct).toFixed(2)}%</td><td class="num">${(+r.gb_asset_pct).toFixed(2)}%</td>
+    <td class="num">${r.paired_p_unadjusted?Number(r.paired_p_unadjusted).toFixed(3):'—'}</td>
+    <td class="num">${r.swaps_vs_combo?(r.swaps_vs_combo+' (+'+r.added_target_rows+' / -'+r.lost_target_rows+')'):'—'}</td>
+  </tr>`).join('');
+}
+['fHorizon','fCap','fCohort','fNo2023'].forEach(id=>$(id).addEventListener('change',renderAudit));
+
+// ================= TAB 2: DOCKETS & LINK 01 =================
+function renderLinkFunnel(){
+  const steps=[
+    {label:'۱. بانک‌های دارای شکاف اولیهٔ اهرم (مخرج واقعی)', val:12, max:12, color:'#0e2a47'},
+    {label:'۲. دارای هشدار Core دست‌کم ۹۰ روز پیش از توافق', val:11, max:12, color:'#0b7a75'},
+    {label:'۳. تحقق هدف عددی اهرم در مشاهدهٔ اول', val:3, max:12, color:'#d97706'},
+    {label:'۴. تحقق پایدار هدف در هر دو مشاهدهٔ متوالی', val:2, max:12, color:'#b91c1c'}
+  ];
+  let svg=`<svg viewBox="0 0 720 185" width="100%" style="max-width:720px;display:block;margin:auto;font-family:inherit">`;
+  steps.forEach((s,i)=>{
+    const y=14+i*42, w=Math.max(12,(s.val/s.max)*360);
+    svg+=`<text x="710" y="${y+17}" text-anchor="end" font-size="12.5" fill="#0f2537" font-weight="700">${s.label}</text>`;
+    svg+=`<rect x="65" y="${y}" width="360" height="24" rx="6" fill="#eaf1f4"/>`;
+    svg+=`<rect x="${65+(360-w)}" y="${y}" width="${w}" height="24" rx="6" fill="${s.color}"/>`;
+    svg+=`<text x="56" y="${y+17}" text-anchor="end" font-size="12.5" fill="#0f2537" font-weight="800">${s.val} / 12</text>`;
+  });
+  svg+=`</svg>`;
+  $('linkFunnel').innerHTML=svg;
+}
+
+function renderDockets(){
+  const q=$('dSearch').value.trim().toLowerCase();
+  const top=$('dTopic').value;
+  const act=$('dAction').value;
+  const ld=$('dLead').value;
+  const rows=DOCKET_DATA.filter(r=>{
+    if(top!=='all'&&r.topic!==top)return false;
+    if(act!=='all'&&r.action!==act)return false;
+    if(ld==='90'&&!(r.core!==null&&r.core>=90))return false;
+    if(ld==='180'&&!(r.core!==null&&r.core>=180))return false;
+    if(ld==='miss'&&r.core!==null)return false;
+    if(q&&!(`${r.bank} ${r.docket} ${r.state} ${r.cert}`).toLowerCase().includes(q))return false;
+    return true;
+  });
+  $('dCount').textContent=`نمایش ${rows.length} پرونده از ۵۲ پروندهٔ رسمی بازیابی‌شده`;
+  const fmt=v=>v===null?'—':Math.round(v)+' روز';
+  $('docketBody').innerHTML=rows.map(r=>{
+    const certNote=r.docket==='FDIC-24-0063b'?` <span class="tag warn" title="اصلاح‌شده در Link 01 به 12501">اصلاح→12501</span>`:'';
+    const tCls=r.topic==='prudential'?'ok':'info';
+    return `<tr>
+      <td class="mono">${r.docket}</td>
+      <td class="num">${r.cert}${certNote}</td>
+      <td>${r.bank}</td>
+      <td class="num">${r.state}</td>
+      <td class="num">${r.issued}</td>
+      <td><span class="tag ${r.action==='PCA'?'bad':'info'}">${r.action}</span></td>
+      <td><span class="tag ${tCls}">${r.topic}</span></td>
+      <td class="num"><strong>${fmt(r.core)}</strong></td>
+      <td class="num">${fmt(r.bbs34)}</td>
+      <td class="num">${fmt(r.watch)}</td>
+      <td class="num">${fmt(r.gb)}</td>
+      <td><a href="${r.doc}" target="_blank" rel="noopener" style="color:#0b7a75;font-weight:700">PDF رسمی</a></td>
+    </tr>`;
+  }).join('');
+}
+['dSearch','dTopic','dAction','dLead'].forEach(id=>$(id).addEventListener('input',renderDockets));
+
+// ================= TAB 3: OFFLINE SCREENER =================
+let screenerRows=[];
+function evaluateBank(b){
+  const flags=[];
+  let route='صف داخلی استاندارد (RC1)';
+  let score=0;
+  if(b.form==='ffiec002'){
+    route='خروج از صف داخلی — بررسی جداگانه شعب خارجی (FFIEC 002)';
+    flags.push('اهرم صفر شعب خارجی معادل ضعف سرمایه نیست');
+    return {...b, route, score:0, flags, level:'info'};
+  }
+  if(b.form==='cblr'){
+    route='مسیر اهرمی CBLR (معاف از RBC1RWAJ)';
+    flags.push('نبود RBC1RWAJ قانونی است (عدم تلقی به سکوت)');
+  }
+  if(b.lev<=0){score+=45;flags.push('هشدار فوری: اهرم غیرمثبت')}
+  else if(b.lev<5){score+=35;flags.push('اولویت فوری سرمایه (اهرم زیر ۵٪)')}
+  else if(b.lev<8){score+=18;flags.push('فشار اهرمی (زیر ۸٪)')}
+  if(b.form==='domestic'&&b.rbc!==null&&b.rbc<8){score+=25;flags.push('سرمایه موزون RBC1RWAJ زیر ۸٪')}
+  if(b.npl>=5){score+=20;flags.push('NPL بالا (≥۵٪)')}
+  else if(b.npl>=3){score+=10;flags.push('افزایش NPL (≥۳٪)')}
+  if(b.loanG<0&&b.npl>=3){score+=15;flags.push('فرسایش اعتباری در دوران انقباض')}
+  if(b.roa<0){score+=18;flags.push('زیان‌دهی (ROA منفی)')}
+  if(b.roa<-0.5&&b.npl>=3){score+=12;flags.push('شوک هم‌زمان سودآوری و کیفیت دارایی')}
+  if(b.roa<-0.5&&b.npl<1.5){score+=10;flags.push('واگرایی سودآوری و NPL (فرضیهٔ فاز ۲)')}
+  score=Math.min(100,score);
+  const level=score>=50?'bad':score>=25?'warn':'ok';
+  if(!flags.length)flags.push('بدون پرچم بحرانی در ورودی فعلی');
+  return {...b, route, score, flags, level};
+}
+
+function renderScreener(){
+  const dom=screenerRows.filter(r=>r.form!=='ffiec002');
+  const f002=screenerRows.filter(r=>r.form==='ffiec002').length;
+  const cblr=screenerRows.filter(r=>r.form==='cblr').length;
+  const high=dom.filter(r=>r.level==='bad').length;
+  $('sSummary').innerHTML=`
+    <div class="kpi navy"><span>کل مؤسسات در جدول</span><strong>${screenerRows.length}</strong></div>
+    <div class="kpi warn"><span>اولویت بالای بازرسی (امتیاز ≥۵۰)</span><strong>${high}</strong></div>
+    <div class="kpi"><span>مسیریابی CBLR</span><strong>${cblr}</strong></div>
+    <div class="kpi"><span>جداشدهٔ FFIEC 002</span><strong>${f002}</strong></div>
+  `;
+  const sorted=[...screenerRows].sort((a,b)=>b.score-a.score);
+  $('sBody').innerHTML=sorted.map(r=>`<tr>
+    <td><strong>${r.name}</strong></td>
+    <td>${r.form==='ffiec002'?'FFIEC 002':r.form==='cblr'?'CBLR':'داخلی'}</td>
+    <td>${r.route}</td>
+    <td class="num">${r.assets.toLocaleString('en-US')}</td>
+    <td class="num">${r.lev.toFixed(2)}%</td>
+    <td class="num">${r.npl.toFixed(2)}%</td>
+    <td class="num">${r.roa.toFixed(2)}%</td>
+    <td class="num"><span class="tag ${r.level}">${r.score} / 100</span></td>
+    <td style="white-space:normal;min-width:220px">${r.flags.join(' · ')}</td>
+  </tr>`).join('');
+}
+
+$('sAdd').addEventListener('click',()=>{
+  const name=$('sName').value.trim();
+  if(!name)return showToast('لطفاً نام یا کد مستعار بانک را وارد کنید.','err');
+  const form=$('sForm').value;
+  const assets=parseFloat($('sAssets').value)||0;
+  const lev=parseFloat($('sLev').value);
+  const rbcRaw=$('sRbc').value.trim();
+  const rbc=rbcRaw===''?null:parseFloat(rbcRaw);
+  const npl=parseFloat($('sNpl').value)||0;
+  const loanG=parseFloat($('sLoanG').value)||0;
+  const roa=parseFloat($('sRoa').value)||0;
+  if(!Number.isFinite(lev))return showToast('نسبت اهرمی معتبر وارد کنید.','err');
+  screenerRows.push(evaluateBank({name,form,assets,lev,rbc,npl,loanG,roa}));
+  $('sName').value='';
+  renderScreener();
+  showToast('مؤسسه به جدول غربالگری اضافه شد.','ok');
+});
+
+$('sDemo').addEventListener('click',()=>{
+  screenerRows=[
+    evaluateBank({name:'DEMO-DOM-01 (آموزشی)',form:'domestic',assets:4200,lev:4.4,rbc:7.1,npl:5.8,loanG:-4.2,roa:-0.85}),
+    evaluateBank({name:'DEMO-CBLR-02 (آموزشی)',form:'cblr',assets:620,lev:8.9,rbc:null,npl:3.4,loanG:-1.5,roa:-0.20}),
+    evaluateBank({name:'DEMO-F002-03 (شعبه خارجی)',form:'ffiec002',assets:9800,lev:0.0,rbc:null,npl:0.8,loanG:2.1,roa:0.75}),
+    evaluateBank({name:'DEMO-HEALTHY-04 (آموزشی)',form:'domestic',assets:2150,lev:10.4,rbc:12.8,npl:0.9,loanG:5.4,roa:1.15})
+  ];
+  renderScreener();
+  showToast('۴ نمونهٔ آموزشی بارگذاری شد.','ok');
+});
+
+$('sClear').addEventListener('click',()=>{screenerRows=[];renderScreener();showToast('جدول غربالگری پاک شد.')});
+
+$('sCsv').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  const text=await f.text();
+  const lines=text.trim().split(/\r?\n/).filter(Boolean);
+  if(lines.length<2)return showToast('فایل CSV باید شامل سرستون و حداقل یک ردیف باشد.','err');
+  let added=0;
+  for(let i=1;i<lines.length;i++){
+    const c=lines[i].split(',').map(s=>s.trim());
+    if(c.length<7)continue;
+    screenerRows.push(evaluateBank({
+      name:c[0],form:(['domestic','cblr','ffiec002'].includes(c[1])?c[1]:'domestic'),
+      assets:parseFloat(c[2])||0,lev:parseFloat(c[3])||0,rbc:c[4]===''?null:parseFloat(c[4]),
+      npl:parseFloat(c[5])||0,loanG:parseFloat(c[6])||0,roa:parseFloat(c[7])||0
+    }));
+    added++;
+  }
+  renderScreener();
+  showToast(`${added} ردیف از CSV وارد و تحلیل شد.`,'ok');
+});
+
+$('sExport').addEventListener('click',()=>{
+  if(!screenerRows.length)return showToast('ردیفی برای خروجی وجود ندارد.','err');
+  const hdr='name,form,route,assets,leverage_pct,npl_pct,roa_pct,risk_score,flags';
+  const body=screenerRows.map(r=>[r.name,r.form,'"'+r.route+'"',r.assets,r.lev,r.npl,r.roa,r.score,'"'+r.flags.join(' | ')+'"'].join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\ufeff'+hdr+'\n'+body],{type:'text/csv;charset=utf-8'}));
+  a.download='BBS-SCJ-Screener-Output.csv';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  showToast('فایل CSV نتایج ذخیره شد.','ok');
+});
+
+// ================= TAB 4: 9-MODULE LEDGER =================
+const todayStr=()=>new Date().toISOString().slice(0,10);
+const daysBetween=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/86400000);
+const bSpec=[
+  ['۱ · سنجهٔ مالی و طرح مصوب','metric نام سنجه','base مقدار اولیه n','dir جهت مطلوب s بیشتر|کمتر','goal هدف n','locked تاریخ قفل هدف d','plan سند هدف و تقویم','first موعد مشاهده اول d','last موعد مشاهده دوم d'],
+  ['۲ · آگاهی مسئول','role کد نقش مسئول','aware تاریخ تأیید دریافت d','awareRef سند دریافت'],
+  ['۳ · تصمیم','choice نتیجه تصمیم s اقدام|پایش|تعویق|رد','dec تاریخ تصمیم d','decRef سند تصمیم'],
+  ['۴ · اجرا','act تاریخ اجرای واقعی d','actRef سند مستقل اجرا'],
+  ['۵ و ۶ · اثربخشی و پایداری','v1 مقدار مشاهده اول n','r1 سند مشاهده اول','v2 مقدار مشاهده دوم n','r2 سند مشاهده دوم','method ثبات تعریف سنجه s ثابت|تغییریافته|نامعلوم'],
+  ['۷ · انتقال خطر','guard سنجه جانبی','cap سقف مجاز n','g1 جانبی مقطع اول n','gr1 سند جانبی اول','g2 جانبی مقطع دوم n','gr2 سند جانبی دوم'],
+  ['۸ · سکوت گزارش‌دهی','miss تعداد گزارش معوق n','missRef سند تطبیق تقویم','cause علت مستند (در صورت وجود)'],
+  ['۹ · تمامیت و بازبینی مستقل','review نتیجه بازبینی s تأیید|اختلاف|درانتظار','reviewAt تاریخ بازبینی d','reviewRef سند بازبینی','reviewer کد نقش بازبین','why مرجع این ثبت یا اصلاح']
+];
+const bTypes={}, bEls={};
+for(const [title,...fields] of bSpec){
+  const fs=document.createElement('fieldset'), lg=document.createElement('legend');lg.textContent=title;fs.append(lg);
+  const grid=document.createElement('div');grid.className='controls';fs.append(grid);
+  for(const item of fields){
+    const parts=item.split(' ');
+    const k=parts[0];
+    let type='t', opts='', labelTxt='';
+    if(parts.at(-2)==='s'){type='s';opts=parts.at(-1);labelTxt=parts.slice(1,-2).join(' ')}
+    else if(['n','d'].includes(parts.at(-1))){type=parts.at(-1);labelTxt=parts.slice(1,-1).join(' ')}
+    else{labelTxt=parts.slice(1).join(' ')}
+    const lb=document.createElement('label');lb.textContent=labelTxt;
+    const el=document.createElement(type==='s'?'select':'input');el.id='bf_'+k;
+    if(type==='s'){el.add(new Option('—',''));opts.split('|').forEach(o=>el.add(new Option(o,o)))}
+    else{el.type=type==='d'?'date':'text';if(type==='n')el.inputMode='decimal';}
+    lb.append(el);grid.append(lb);bTypes[k]=[type,opts];bEls[k]=el;
+  }
+  $('bFields').append(fs);
+}
+const bKeys=Object.keys(bEls);
+const normDigit=s=>s.replace(/[۰-۹٠-٩]/g,x=>String(x.charCodeAt(0)%16)).replace('٫','.');
+const isValidDate=s=>typeof s==='string'&&/^20\d\d-\d\d-\d\d$/.test(s)&&Number.isFinite(Date.parse(s));
+function chk(cond,msg){if(!cond)throw Error(msg)}
+
+function assessCase(r,x,asof){
+  chk(isValidDate(asof)&&isValidDate(r.dt)&&r.dt<=asof,'تاریخ برش یا هشدار معتبر نیست.');
+  const has=(...ks)=>ks.every(k=>x[k]!==undefined&&x[k]!=='');
+  for(const [a,b] of [['aware','awareRef'],['dec','decRef'],['act','actRef'],['v1','r1'],['v2','r2'],['g1','gr1'],['g2','gr2'],['miss','missRef'],['locked','plan']]){
+    chk(Boolean(x[a])===Boolean(x[b]),'هر تاریخ یا مقدار ثبت‌شده باید همراه با شناسهٔ سند متناظر باشد.');
+  }
+  if(x.aware)chk(x.role&&x.aware>=r.dt,'نقش مسئول و تاریخ آگاهی (پس از هشدار) الزامی است.');
+  if(x.dec||x.choice)chk(has('choice','dec')&&x.dec>=r.dt,'تصمیم و تاریخ معتبر الزامی است.');
+  if(x.act)chk(x.act>=r.dt&&(!x.choice||x.choice==='اقدام'),'تاریخ اجرا با تصمیم ثبت‌شده ناسازگار است.');
+  const chain=[r.dt,x.aware,x.dec,x.act].filter(Boolean);
+  chk(chain.every((d,i)=>!i||d>=chain[i-1]),'ترتیب زمانی آگاهی، تصمیم و اجرا نامعتبر است.');
+  if(x.reviewAt||x.reviewer||x.reviewRef||['تأیید','اختلاف'].includes(x.review)){
+    chk(has('reviewAt','reviewer','reviewRef','review')&&x.reviewer!==x.role&&x.reviewAt>=r.dt,'بازبینی مستقل نیازمند سند، تاریخ و نقش متفاوت از مسئول اجرا است.');
+  }
+  const okVal=v=>x.dir==='بیشتر'?+v>=+x.goal:+v<=+x.goal;
+  const ack=has('role','aware','awareRef');
+  const exec=ack&&has('dec','decRef','act','actRef')&&x.choice==='اقدام';
+  const valid=Boolean(exec&&x.locked&&x.locked<=x.act&&x.act<=x.first&&x.method==='ثابت');
+  const below=Boolean(x.locked&&!okVal(x.base));
+  const breach=Boolean((x.g1&&+x.g1>+x.cap)||(x.g2&&+x.g2>+x.cap));
+  const two=Boolean(valid&&below&&has('v1','v2')&&okVal(x.v1)&&okVal(x.v2));
+  const durable=Boolean(two&&has('g1','g2')&&!breach&&x.review==='تأیید'&&x.reviewAt>=x.last&&x.miss==='0'&&x.missRef);
+  const lines=[
+    'آگاهی مسئول: '+(ack?daysBetween(r.dt,x.aware)+' روز پس از هشدار':'تأیید نشده'),
+    'فاصلهٔ آگاهی تا اجرا: '+(exec?daysBetween(x.aware,x.act)+' روز':'زنجیرهٔ اجرا کامل نیست'),
+    'تصمیم: '+(x.choice||'نامعلوم'),
+    'اثربخشی و پایداری: '+(!x.locked?'طرح کامل قفل نشده':!below?'هدف از ابتدا برقرار بوده':x.method==='تغییریافته'?'تأیید متوقف شد (تغییر تعریف سنجه)':!valid?'شواهد کامل نیست':!has('v1','v2')?'مشاهده ناقص است':two?'هدف در هر دو مشاهده احراز شد':'تحقق پایدار احراز نشد'),
+    'خطر جانبی: '+(breach?'عبور از سقف مجاز — نیازمند بررسی':has('g1','g2')?'هر دو مشاهده در محدوده':'پوشش ناقص'),
+    'وضعیت نهایی: '+(durable?'اصلاح پایدار مستند در دو مشاهده':'اصلاح پایدار هنوز احراز نشده است')
+  ];
+  return {ack,exec,breach,durable,delay:exec?daysBetween(x.aware,x.act):null,detail:lines.join('\n')};
+}
+
+let bData=[], bFocus='', bMode='دفتر محلی', bEditing=false;
+$('bAsof').value=todayStr();
+const curCase=()=>bData.find(a=>a.id===bFocus);
+const lastVals=r=>r.history.length?r.history.at(-1).values:{};
+
+function renderFieldApp(){
+  const asof=$('bAsof').value||todayStr();
+  const res=bData.map(r=>assessCase(r,lastVals(r),asof));
+  const cnt=k=>res.filter(x=>x[k]).length, n=bData.length;
+  $('bSource').value=bMode;
+  $('bDash').innerHTML=`
+    <div class="kpi navy"><span>کل هشدارهای دفتر</span><strong>${n}</strong></div>
+    <div class="kpi"><span>آگاهی مستند</span><strong>${cnt('ack')}</strong></div>
+    <div class="kpi"><span>اجرا با زنجیره کامل</span><strong>${cnt('exec')}</strong></div>
+    <div class="kpi"><span>اصلاح پایدار مستند</span><strong>${cnt('durable')}</strong></div>
+    <div class="kpi warn"><span>عبور از سقف جانبی</span><strong>${cnt('breach')}</strong></div>
+  `;
+  const lags=res.map(x=>x.delay).filter(d=>d!==null).sort((a,b)=>a-b);
+  const med=lags.length?((lags[Math.floor(lags.length/2)]+lags[Math.floor((lags.length-1)/2)])/2)+' روز':'نامعلوم';
+  $('bRates').textContent=`سهم اجرای مستند: ${n?(100*cnt('exec')/n).toFixed(1)+'٪':'—'} | میانهٔ آگاهی تا اجرا: ${med}`;
+  $('bRoster').innerHTML='';
+  bData.forEach(r=>{
+    const btn=document.createElement('button');btn.type='button';
+    btn.textContent=r.id+(r.history.length?' ✓':' •');
+    if(r.id===bFocus)btn.className='active';
+    btn.addEventListener('click',()=>{
+      if(bEditing)return showToast('ابتدا تغییرات فعلی را ثبت یا لغو کنید.','err');
+      bFocus=r.id;renderFieldApp();
+    });
+    $('bRoster').append(btn);
+  });
+  $('bEmpty').style.display=n?'none':'block';
+  $('bEditor').style.display=n?'block':'none';
+  if(!n)return;
+  const r=curCase()||bData[0];bFocus=r.id;
+  $('bWho').textContent=`${r.id} · هشدار ${r.dt} · سند ${r.ref} · بازبینی ${r.history.length}`;
+  const vals=lastVals(r);
+  bKeys.forEach(k=>bEls[k].value=vals[k]||'');
+  bEditing=false;
+  $('bResult').textContent=assessCase(r,vals,asof).detail;
+}
+
+$('bFields').addEventListener('input',()=>{bEditing=true});
+$('bAsof').addEventListener('change',()=>{try{renderFieldApp()}catch(e){showToast(e.message,'err')}});
+
+$('bAddAlert').addEventListener('click',()=>{
+  if(bEditing)return showToast('ابتدا ویرایش فعلی را ثبت کنید.','err');
+  const lines=$('bLedgerIn').value.trim().split(/\r?\n/).filter(Boolean);
+  if(!lines.length)return showToast('حداقل یک خط هشدار وارد کنید.','err');
+  const existing=new Set(bData.map(x=>x.id));
+  const added=[];
+  try{
+    for(const ln of lines){
+      const p=normDigit(ln).split(/[,،]/).map(s=>s.trim());
+      chk(p.length===3&&/^[A-Za-z0-9_.-]+$/.test(p[0])&&isValidDate(p[1])&&!existing.has(p[0]),'قالب یا کد تکراری است: '+ln);
+      existing.add(p[0]);added.push({id:p[0],dt:p[1],ref:p[2],history:[]});
+    }
+    bData.push(...added);bFocus=added[0].id;$('bLedgerIn').value='';renderFieldApp();showToast('هشدارها ثبت شدند.','ok');
+  }catch(e){showToast(e.message,'err')}
+});
+
+$('bRecord').addEventListener('click',()=>{
+  const r=curCase();if(!r)return;
+  const x={};
+  bKeys.forEach(k=>{const v=bEls[k].value.trim();if(v)x[k]=bTypes[k][0]==='n'?normDigit(v):v});
+  try{
+    chk(x.why,'شناسهٔ سند بازبینی یا دلیل ثبت الزامی است.');
+    const cut=$('bAsof').value||todayStr();
+    assessCase(r,x,cut);
+    const old=lastVals(r);
+    if(old.locked){
+      const lockKeys=['metric','base','dir','goal','first','last','guard','cap','plan','locked'];
+      chk(lockKeys.every(k=>old[k]===x[k]),'طرح قفل‌شده قابل تغییر نیست. انحراف را جداگانه مستند کنید.');
+    }
+    r.history.push({cut,values:x});bEditing=false;renderFieldApp();showToast('بازبینی در تاریخچه ثبت شد.','ok');
+  }catch(e){showToast(e.message,'err')}
+});
+
+$('bUndo').addEventListener('click',()=>{bEditing=false;renderFieldApp();showToast('به آخرین ثبت بازگشت.')});
+
+$('bLoadReal').addEventListener('click',()=>{
+  bData=[
+    {id:'FNBC-2017',dt:'2017-02-09',ref:'FDIC-17-0026PCAS',history:[{cut:'2017-05-01',values:{role:'BOARD-FNBC',aware:'2017-02-09',awareRef:'FDIC-LETTER-20170209',choice:'اقدام',dec:'2017-03-22',decRef:'CAP-RESTORE-PLAN-20170322',why:'Link01-p3: 41d to plan, closed 37d later on 2017-04-28'}}]},
+    {id:'FRC-2023',dt:'2022-06-30',ref:'FDIC-MLR-FRC',history:[{cut:'2023-05-15',values:{role:'ALCO-FRC',aware:'2022-06-30',awareRef:'EVE-BREACH-2022',choice:'پایش',dec:'2022-07-15',decRef:'BOARD-MONITOR-MIN',why:'Link01-p3: Continued monitoring after EVE risk-limit breach'}}]},
+    {id:'SVB-2023',dt:'2022-04-01',ref:'FED-REV-SVB-2023',history:[{cut:'2023-04-28',values:{role:'CRO-SVB',aware:'2022-04-01',awareRef:'FED-LIQ-FINDING',choice:'اقدام',dec:'2022-06-01',decRef:'LIQ-PLAN-2022',act:'2022-09-01',actRef:'PARTIAL-FUNDING',metric:'LIQ-STRESS',base:'-10',dir:'بیشتر',goal:'0',locked:'2022-06-01',plan:'FED-2022',first:'2022-12-31',last:'2023-03-31',method:'تغییریافته',why:'Link01-p3: Liquidity stress assumptions altered; plan incomplete by Mar 2023'}}]},
+    {id:'USB-AL-2022',dt:'2022-10-24',ref:'FDIC-22-0106b',history:[{cut:'2025-01-15',values:{role:'MGMT-USB',aware:'2022-10-20',awareRef:'STIP-20221020',choice:'اقدام',dec:'2022-10-24',decRef:'ORDER-22-0106b',act:'2022-12-31',actRef:'CALL-RPT-Q4',metric:'LEV',base:'6.5',dir:'بیشتر',goal:'9.0',locked:'2022-10-24',plan:'ORDER-STEPPED',first:'2023-06-30',last:'2024-12-31',v1:'7.56',r1:'CALL-2023Q2',v2:'8.30',r2:'CALL-2024Q4',method:'ثابت',why:'Link01-p3: Met 7% & 8% steps, fell short of 9% Dec-2024 target (8.30%)'}}]}
+  ];
+  bFocus='FNBC-2017';bMode='۴ پروندهٔ علنی مستند (Link 01)';$('bAsof').value='2026-12-21';renderFieldApp();
+  showToast('۴ پروندهٔ واقعی مستند از گزارش Link 01 بارگذاری شد.','ok');
+});
+
+$('bLoadDemo').addEventListener('click',()=>{
+  bData=[
+    {id:'DEMO-1',dt:'2025-01-02',ref:'D1',history:[{cut:'2025-05-01',values:{role:'A1',aware:'2025-01-04',awareRef:'D2',choice:'اقدام',dec:'2025-01-10',decRef:'D3',act:'2025-01-16',actRef:'D4',metric:'LEV',base:'6',goal:'8',dir:'بیشتر',locked:'2025-01-01',plan:'D0',first:'2025-02-28',last:'2025-04-30',v1:'8.2',v2:'8.1',r1:'D5',r2:'D6',method:'ثابت',guard:'NPL',cap:'3',g1:'2',g2:'2.5',gr1:'D7',gr2:'D8',miss:'0',missRef:'D9',review:'تأیید',reviewAt:'2025-05-01',reviewer:'B1',reviewRef:'D10',why:'DEMO'}}]},
+    {id:'DEMO-2',dt:'2025-01-08',ref:'D11',history:[]}
+  ];
+  bFocus='DEMO-1';bMode='نمونهٔ ساختگی آموزشی';$('bAsof').value='2025-05-01';renderFieldApp();
+  showToast('نمونهٔ ساختگی آموزشی بارگذاری شد.','ok');
+});
+
+$('bClear').addEventListener('click',()=>{
+  askConfirm('ایجاد دفتر تازه','تمام پرونده‌های فعلی در حافظهٔ این صفحه پاک می‌شوند. ادامه می‌دهید؟',()=>{
+    bData=[];bFocus='';bMode='دفتر محلی';bEditing=false;$('bAsof').value=todayStr();renderFieldApp();showToast('دفتر تازه آماده است.');
+  });
+});
+
+$('bBackup').addEventListener('click',()=>{
+  if(!bData.length)return showToast('پرونده‌ای برای ذخیره وجود ندارد.','err');
+  const raw=JSON.stringify({format:'BBS-Field-01',cut:$('bAsof').value,mode:bMode,data:bData},null,2);
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
+  a.download='BBS-SCJ-Field-Backup-'+$('bAsof').value+'.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  showToast('فایل پشتیبان JSON ذخیره شد.','ok');
+});
+
+$('bRestore').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{
+    const d=JSON.parse(await f.text());
+    chk(d.format==='BBS-Field-01'&&Array.isArray(d.data),'قالب فایل JSON پشتیبانی نمی‌شود.');
+    bData=d.data;bFocus=bData[0]?.id||'';bMode=d.mode||'بازیابی‌شده از JSON';if(d.cut)$('bAsof').value=d.cut;
+    renderFieldApp();showToast('دفتر با موفقیت بازیابی شد.','ok');
+  }catch(err){showToast(err.message,'err')}
+});
+
+$('bPrint').addEventListener('click',()=>window.print());
+
+// ================= TAB 5: HASH VERIFIER =================
+$('hRegistry').innerHTML=OFFICIAL_HASHES.map(h=>`<tr><td>${h.name}</td><td class="mono">${h.hash}</td></tr>`).join('');
+$('hFile').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;
+  if(!globalThis.crypto?.subtle){$('hOut').textContent='Web Crypto API در این مرورگر در دسترس نیست.';return}
+  $('hOut').textContent='در حال محاسبهٔ SHA-256 محلی...';
+  const buf=await f.arrayBuffer();
+  const digest=await crypto.subtle.digest('SHA-256',buf);
+  const hex=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+  const found=OFFICIAL_HASHES.find(x=>x.hash===hex);
+  $('hOut').className='callout'+(found?'':' warn');
+  $('hOut').innerHTML=`<strong>فایل:</strong> ${f.name} (${f.size.toLocaleString('en-US')} بایت)<br><strong>SHA-256:</strong> <span class="mono">${hex}</span><br>`
+    +(found?`<strong>نتیجهٔ تطبیق:</strong> ✅ تطابق کامل با <code>${found.name}</code>`:'<strong>نتیجهٔ تطبیق:</strong> در فهرست ۶ فایل مرجع ثبت‌شده نبود (مقدار هش دقیق در بالا محاسبه شد).');
+});
+
+
+// ================= TAB 6: UNIVERSAL DUAL-PATH OFFLINE INGESTOR =================
+function switchTab(tabId){
+  document.querySelectorAll('#mainTabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tabId));
+  document.querySelectorAll('main .panel').forEach(p=>p.classList.toggle('active',p.id===tabId));
+}
+$('sJumpIngest').addEventListener('click',()=>{$('ingMode').value='screener';switchTab('t6')});
+$('bJumpIngest').addEventListener('click',()=>{$('ingMode').value='ledger';switchTab('t6')});
+
+const normAll=s=>String(s||'').replace(/[۰-۹٠-٩]/g,x=>String(x.charCodeAt(0)%16)).replace(/٫/g,'.').replace(/،/g,',').replace(/\u200c/g,' ').trim();
+const parseNum=v=>{
+  if(v===null||v===undefined||v==='')return null;
+  const s=normAll(v).replace(/,/g,'').replace(/[%٪]/g,'').trim();
+  const m=s.match(/-?\d+(?:\.\d+)?/);
+  return m?parseFloat(m[0]):null;
+};
+
+// Lightweight 100% offline ZIP reader using native DecompressionStream('deflate-raw')
+async function inflateRawBytes(bytes){
+  if(typeof DecompressionStream==='undefined')throw Error('مرورگر شما از DecompressionStream پشتیبانی نمی‌کند (Chrome/Edge جدیدتر لازم است).');
+  const ds=new DecompressionStream('deflate-raw');
+  const writer=ds.writable.getWriter();
+  writer.write(bytes);writer.close();
+  return new Uint8Array(await new Response(ds.readable).arrayBuffer());
+}
+async function inflateZlibBytes(bytes){
+  if(typeof DecompressionStream==='undefined')return null;
+  const ds=new DecompressionStream('deflate');
+  const writer=ds.writable.getWriter();
+  writer.write(bytes);writer.close();
+  return new Uint8Array(await new Response(ds.readable).arrayBuffer());
+}
+async function unzipEntries(buf){
+  const u8=new Uint8Array(buf), dv=new DataView(buf);
+  let eocd=-1;
+  for(let i=u8.length-22;i>=Math.max(0,u8.length-65558);i--){
+    if(dv.getUint32(i,true)===0x06054b50){eocd=i;break}
+  }
+  if(eocd<0)throw Error('ساختار ZIP فایل معتبر نیست.');
+  const cdCount=dv.getUint16(eocd+10,true);
+  let off=dv.getUint32(eocd+16,true);
+  const td=new TextDecoder('utf-8');
+  const out={};
+  for(let i=0;i<cdCount;i++){
+    if(dv.getUint32(off,true)!==0x02014b50)break;
+    const method=dv.getUint16(off+10,true);
+    const compSize=dv.getUint32(off+20,true);
+    const nameLen=dv.getUint16(off+28,true);
+    const extraLen=dv.getUint16(off+30,true);
+    const commLen=dv.getUint16(off+32,true);
+    const localOff=dv.getUint32(off+42,true);
+    const name=td.decode(u8.subarray(off+46,off+46+nameLen));
+    off+=46+nameLen+extraLen+commLen;
+    if(name.endsWith('/'))continue;
+    const lNameLen=dv.getUint16(localOff+26,true);
+    const lExtraLen=dv.getUint16(localOff+28,true);
+    const dataStart=localOff+30+lNameLen+lExtraLen;
+    const slice=u8.subarray(dataStart,dataStart+compSize);
+    if(method===0)out[name]=slice;
+    else if(method===8)out[name]=await inflateRawBytes(slice);
+  }
+  return out;
+}
+
+function colRefToIdx(ref){
+  const letters=(ref||'').replace(/[^A-Za-z]/g,'').toUpperCase();
+  let n=0;for(let i=0;i<letters.length;i++)n=n*26+(letters.charCodeAt(i)-64);
+  return Math.max(0,n-1);
+}
+
+async function extractXlsxToTsv(buf){
+  const entries=await unzipEntries(buf);
+  const td=new TextDecoder('utf-8'), dp=new DOMParser();
+  const shared=[];
+  if(entries['xl/sharedStrings.xml']){
+    const sdoc=dp.parseFromString(td.decode(entries['xl/sharedStrings.xml']),'application/xml');
+    Array.from(sdoc.getElementsByTagName('si')).forEach(si=>{
+      shared.push(Array.from(si.getElementsByTagName('t')).map(t=>t.textContent||'').join(''));
+    });
+  }
+  const sheetNames=Object.keys(entries).filter(k=>/^xl\/worksheets\/sheet\d+\.xml$/i.test(k)).sort();
+  if(!sheetNames.length)throw Error('شیت معتبری در فایل اکسل یافت نشد.');
+  const doc=dp.parseFromString(td.decode(entries[sheetNames[0]]),'application/xml');
+  const lines=[];
+  Array.from(doc.getElementsByTagName('row')).forEach(row=>{
+    const vals=[];
+    Array.from(row.getElementsByTagName('c')).forEach(c=>{
+      const idx=colRefToIdx(c.getAttribute('r'));
+      while(vals.length<idx)vals.push('');
+      const t=c.getAttribute('t')||'';
+      let v='';
+      if(t==='inlineStr'){
+        v=Array.from(c.getElementsByTagName('t')).map(x=>x.textContent||'').join('');
+      }else{
+        const vn=c.getElementsByTagName('v')[0];
+        if(vn){
+          const raw=vn.textContent||'';
+          v=(t==='s'&&shared[+raw]!==undefined)?shared[+raw]:raw;
+        }
+      }
+      vals[idx]=v.replace(/[\r\n\t]+/g,' ').trim();
+    });
+    if(vals.some(Boolean))lines.push(vals.join('\t'));
+  });
+  return lines.join('\n');
+}
+
+async function extractDocxToText(buf){
+  const entries=await unzipEntries(buf);
+  const xmlBytes=entries['word/document.xml'];
+  if(!xmlBytes)throw Error('فایل word/document.xml در سند ورد یافت نشد.');
+  const dp=new DOMParser(), doc=dp.parseFromString(new TextDecoder('utf-8').decode(xmlBytes),'application/xml');
+  const lines=[];
+  const getText=node=>Array.from(node.getElementsByTagNameNS('*','t')).map(t=>t.textContent||'').join('').trim();
+  Array.from(doc.getElementsByTagNameNS('*','tbl')).forEach(tbl=>{
+    Array.from(tbl.getElementsByTagNameNS('*','tr')).forEach(tr=>{
+      const cells=Array.from(tr.getElementsByTagNameNS('*','tc')).map(tc=>getText(tc).replace(/[\r\n\t]+/g,' '));
+      if(cells.some(Boolean))lines.push(cells.join('\t'));
+    });
+  });
+  Array.from(doc.getElementsByTagNameNS('*','p')).forEach(p=>{
+    if(p.closest&&p.closest('tbl'))return;
+    const t=getText(p);
+    if(t)lines.push(t);
+  });
+  return lines.join('\n');
+}
+
+async function extractPdfTextBasic(buf){
+  const u8=new Uint8Array(buf);
+  const latin=new TextDecoder('latin1').decode(u8);
+  const chunks=[];
+  const extractOps=str=>{
+    const btRe=/BT([\s\S]*?)ET/g;
+    let m;
+    while((m=btRe.exec(str))!==null){
+      const blk=m[1];
+      const tjRe=/\(([^()\\]*(?:\\.[^()\\]*)*)\)\s*Tj/g;
+      let tm;
+      while((tm=tjRe.exec(blk))!==null){
+        const clean=tm[1].replace(/\\([()\\])/g,'$1').replace(/\\n/g,'\n').trim();
+        if(clean)chunks.push(clean);
+      }
+      const arrRe=/\[([\s\S]*?)\]\s*TJ/g;
+      let am;
+      while((am=arrRe.exec(blk))!==null){
+        const inner=[];
+        const pRe=/\(([^()\\]*(?:\\.[^()\\]*)*)\)/g;
+        let pm;
+        while((pm=pRe.exec(am[1]))!==null)inner.push(pm[1].replace(/\\([()\\])/g,'$1'));
+        if(inner.length)chunks.push(inner.join(''));
+      }
+    }
+  };
+  extractOps(latin);
+  // Also attempt inflating FlateDecode streams
+  const stRe=/stream\r?\n/g;
+  let sm;
+  let inflatedCount=0;
+  while((sm=stRe.exec(latin))!==null&&inflatedCount<40){
+    const start=sm.index+sm[0].length;
+    const end=latin.indexOf('endstream',start);
+    if(end<0||end-start>2000000)continue;
+    const slice=u8.subarray(start,end);
+    if(slice.length>2&&slice[0]===0x78){
+      try{
+        const dec=await inflateZlibBytes(slice);
+        if(dec){extractOps(new TextDecoder('latin1').decode(dec));inflatedCount++}
+      }catch(_){}
+    }
+  }
+  return chunks.join('\n');
+}
+
+// Smart Bilingual Refiner (Tabular + JSON + Unstructured Text)
+function splitTableRow(line,delim){
+  if(delim!=='comma')return line.split(delim==='tab'?'\t':delim==='pipe'?'|':';').map(s=>s.trim().replace(/^"|"$/g,''));
+  const res=[];let cur='',inQ=false;
+  for(let i=0;i<line.length;i++){
+    const ch=line[i];
+    if(ch==='"'){inQ=!inQ}
+    else if(ch===','&&!inQ){res.push(cur.trim());cur=''}
+    else cur+=ch;
+  }
+  res.push(cur.trim());
+  return res;
+}
+
+function detectFormVal(v,fullTxt=''){
+  const s=(normAll(v)+' '+normAll(fullTxt)).toLowerCase();
+  if(/ffiec\s*002|foreign|شعبه\s*خارجی/.test(s))return 'ffiec002';
+  if(/\bcblr\b|rc-r\s*31|اهرم\s*ساده/.test(s))return 'cblr';
+  return 'domestic';
+}
+
+function mapScreenerHeader(h){
+  const s=normAll(h).toLowerCase();
+  if(/^(name|bank|institution|entity)$|نام\s*بانک|مؤسسه|بانک/.test(s))return 'name';
+  if(/^(form|report|type)$|فرم|نوع\s*گزارش|نوع/.test(s))return 'form';
+  if(/asset|دارایی/.test(s))return 'assets';
+  if(/lev|tier\s*1|اهرم/.test(s))return 'lev';
+  if(/rbc|car|سرمایه\s*موزون|کفایت/.test(s))return 'rbc';
+  if(/npl|non.?perf|مطالبات|غیرجاری|معوق/.test(s))return 'npl';
+  if(/loan.?g|growth|رشد\s*تسهیلات|رشد\s*وام/.test(s))return 'loanG';
+  if(/roa|بازده\s*دارایی|سودآوری/.test(s))return 'roa';
+  return null;
+}
+
+function refineScreenerInput(raw){
+  const text=normAll(raw);
+  const notes=[];
+  if(!text)return {rows:[],notes:['متنی برای پالایش وارد نشده است.']};
+  // 1. JSON check
+  if(text.startsWith('{')||text.startsWith('[')){
+    try{
+      const j=JSON.parse(text);
+      const arr=Array.isArray(j)?j:(Array.isArray(j.records)?j.records:[j]);
+      const rows=arr.filter(x=>x&&typeof x==='object').map((x,i)=>({
+        name:String(x.name||x.bank||('BANK-'+(i+1))),
+        form:detectFormVal(x.form||''),
+        assets:parseNum(x.assets)??0,
+        lev:parseNum(x.lev??x.leverage)??0,
+        rbc:parseNum(x.rbc??x.rbc1rwaj),
+        npl:parseNum(x.npl)??0,
+        loanG:parseNum(x.loanG??x.loan_growth)??0,
+        roa:parseNum(x.roa)??0
+      }));
+      if(rows.length)return {rows,notes:[`ساختار JSON شناسایی شد (${rows.length} مؤسسه).`]};
+    }catch(_){}
+  }
+  // 2. Tabular detection (TSV, CSV, semicolon, pipe)
+  const lines=text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+  const first=lines[0]||'';
+  const delim=first.includes('\t')?'tab':first.includes('|')?'pipe':first.includes(';')?'semi':(first.split(',').length>=4?'comma':null);
+  if(delim&&lines.length>=2){
+    const hdrCells=splitTableRow(lines[0],delim);
+    const map=hdrCells.map(mapScreenerHeader);
+    const hasHeader=map.filter(Boolean).length>=2;
+    const startIdx=hasHeader?1:0;
+    const rows=[];
+    for(let i=startIdx;i<lines.length;i++){
+      const c=splitTableRow(lines[i],delim);
+      if(c.length<3)continue;
+      if(hasHeader){
+        const rec={name:'',form:'domestic',assets:0,lev:0,rbc:null,npl:0,loanG:0,roa:0};
+        c.forEach((val,idx)=>{
+          const k=map[idx];if(!k)return;
+          if(k==='name')rec.name=val;
+          else if(k==='form')rec.form=detectFormVal(val);
+          else if(k==='rbc')rec.rbc=parseNum(val);
+          else rec[k]=parseNum(val)??0;
+        });
+        if(rec.name)rows.push(rec);
+      }else{
+        rows.push({
+          name:c[0]||('BANK-'+i),
+          form:detectFormVal(c[1]||''),
+          assets:parseNum(c[2])??0,lev:parseNum(c[3])??0,rbc:parseNum(c[4]),
+          npl:parseNum(c[5])??0,loanG:parseNum(c[6])??0,roa:parseNum(c[7])??0
+        });
+      }
+    }
+    if(rows.length){
+      notes.push(`دادهٔ جدولی (${delim.toUpperCase()}) با ${rows.length} مؤسسه پالایش شد.`);
+      return {rows,notes};
+    }
+  }
+  // 3. Unstructured / free-form bilingual text (supports multi-block separated by blank lines or ---)
+  const blocks=text.split(/\n\s*\n+/).map(b=>b.trim()).filter(Boolean);
+  const rows=[];
+  blocks.forEach((blk,idx)=>{
+    const nm=blk.match(/(?:نام\s*بانک|مؤسسه|بانک|bank|institution)\s*[:：-]\s*([^\n,|;]+)/i);
+    const as=blk.match(/(?:جمع\s*دارایی|کل\s*دارایی|دارایی|total\s*assets|assets)\s*[:：=-]?\s*([\d.,]+)/i);
+    const lv=blk.match(/(?:نسبت\s*اهرمی|اهرم\s*ردیف\s*1|اهرم|tier\s*1\s*leverage|leverage|lev)\s*[:：=-]?\s*(-?[\d.]+)/i);
+    const rb=blk.match(/(?:سرمایه\s*موزون|کفایت\s*سرمایه|rbc1rwaj|rbc|car)\s*[:：=-]?\s*(-?[\d.]+)/i);
+    const np=blk.match(/(?:مطالبات\s*غیرجاری|تسهیلات\s*غیرجاری|معوق|npl|non[- ]?performing)\s*[:：=-]?\s*(-?[\d.]+)/i);
+    const lg=blk.match(/(?:رشد\s*تسهیلات|رشد\s*وام|loan\s*growth|loang)\s*[:：=-]?\s*(-?[\d.]+)/i);
+    const ro=blk.match(/(?:بازده\s*دارایی|سودآوری|roa|return\s*on\s*assets)\s*[:：=-]?\s*(-?[\d.]+)/i);
+    if(nm||lv||np||ro||as){
+      rows.push({
+        name:nm?nm[1].trim():`EXTRACTED-BANK-${idx+1}`,
+        form:detectFormVal('',blk),
+        assets:as?(parseNum(as[1])??0):0,
+        lev:lv?(parseNum(lv[1])??0):0,
+        rbc:rb?parseNum(rb[1]):null,
+        npl:np?(parseNum(np[1])??0):0,
+        loanG:lg?(parseNum(lg[1])??0):0,
+        roa:ro?(parseNum(ro[1])??0):0
+      });
+    }
+  });
+  if(rows.length)notes.push(`متن آزاد دوزبانه پالایش شد (${rows.length} مؤسسه استخراج گردید). پیش از ارسال، اعداد را بازبینی کنید.`);
+  else notes.push('اقلام مالی مشخصی در متن شناسایی نشد. از برچسب‌هایی مانند «بانک: ...، اهرم: 6.5%، NPL: 4.2%، ROA: -0.3%» یا جدول اکسل استفاده کنید.');
+  return {rows,notes};
+}
+
+function refineLedgerInput(raw){
+  const text=normAll(raw);
+  const notes=[];
+  if(!text)return {rows:[],notes:['متنی برای پالایش وارد نشده است.']};
+  if(text.startsWith('{')||text.startsWith('[')){
+    try{
+      const j=JSON.parse(text);
+      const arr=Array.isArray(j)?j:(Array.isArray(j.data)?j.data:(Array.isArray(j.records)?j.records:[j]));
+      const rows=arr.map((x,i)=>({
+        id:String(x.id||x.docket||('CASE-'+(i+1))).replace(/[^A-Za-z0-9_.-]/g,'-'),
+        dt:isValidDate(x.dt)?x.dt:todayStr(),
+        ref:String(x.ref||x.doc||'DOC-IMPORT'),
+        role:String(x.role||x.history?.at(-1)?.values?.role||''),
+        choice:String(x.choice||x.history?.at(-1)?.values?.choice||''),
+        metric:String(x.metric||x.history?.at(-1)?.values?.metric||'LEV'),
+        base:String(x.base||x.history?.at(-1)?.values?.base||''),
+        goal:String(x.goal||x.history?.at(-1)?.values?.goal||''),
+        why:String(x.why||x.history?.at(-1)?.values?.why||'ورود از JSON')
+      }));
+      if(rows.length)return {rows,notes:[`ساختار JSON پرونده‌ها شناسایی شد (${rows.length} پرونده).`]};
+    }catch(_){}
+  }
+  const blocks=text.split(/\n\s*\n+/).map(b=>b.trim()).filter(Boolean);
+  const rows=[];
+  blocks.forEach((blk,idx)=>{
+    const idm=blk.match(/(?:کد\s*پرونده|شماره\s*حکم|docket|case\s*id|id)\s*[:：-]\s*([A-Za-z0-9_.-]+)/i)||blk.match(/\b(FDIC-\d{2}-\d{4}[A-Za-z]*)\b/i);
+    const dtm=blk.match(/(20\d\d-\d\d-\d\d)/);
+    const refm=blk.match(/(?:سند|مرجع|ref|document)\s*[:：-]\s*([^\n,|;]+)/i);
+    const rolem=blk.match(/(?:مسئول|نقش|role)\s*[:：-]\s*([^\n,|;]+)/i);
+    const metm=blk.match(/(?:سنجه|شاخص|metric)\s*[:：-]\s*([^\n,|;]+)/i);
+    const basem=blk.match(/(?:مقدار\s*اولیه|پایه|base)\s*[:：=-]?\s*(-?[\d.]+)/i);
+    const goalm=blk.match(/(?:هدف|سقف|target|goal)\s*[:：=-]?\s*(-?[\d.]+)/i);
+    const chm=blk.match(/(اقدام|پایش|تعویق|رد)/);
+    rows.push({
+      id:idm?idm[1].trim():`CASE-IMP-${idx+1}`,
+      dt:dtm&&isValidDate(dtm[1])?dtm[1]:todayStr(),
+      ref:refm?refm[1].trim():(idm?idm[1].trim():'IMPORT-DOC'),
+      role:rolem?rolem[1].trim():'',
+      choice:chm?chm[1]:'',
+      metric:metm?metm[1].trim():'LEV',
+      base:basem?basem[1]:'',
+      goal:goalm?goalm[1]:'',
+      why:'استخراج خودکار از متن/فایل ورودی'
+    });
+  });
+  notes.push(`تعداد ${rows.length} پرونده برای دفتر ۹محوری پالایش شد. پیش از ثبت نهایی، فیلدها را بررسی یا ویرایش کنید.`);
+  return {rows,notes};
+}
+
+let ingStaging=[], ingStagingMode='screener';
+function renderIngPreview(notes){
+  const card=$('ingPreviewCard'), wrap=$('ingPreviewWrap'), diag=$('ingDiag');
+  if(!ingStaging.length){
+    card.style.display='block';
+    diag.className='callout warn';
+    diag.textContent=notes.join(' ');
+    wrap.innerHTML='';
+    return;
+  }
+  card.style.display='block';
+  diag.className='callout';
+  diag.textContent=notes.join(' ');
+  if(ingStagingMode==='screener'){
+    wrap.innerHTML=`<table><thead><tr><th>نام بانک</th><th>فرم</th><th>دارایی</th><th>اهرم ٪</th><th>RBC ٪</th><th>NPL ٪</th><th>رشد وام ٪</th><th>ROA ٪</th><th>حذف</th></tr></thead><tbody>`
+      +ingStaging.map((r,i)=>`<tr>
+        <td><input class="cell-in" data-i="${i}" data-k="name" value="${r.name.replace(/"/g,'&quot;')}"></td>
+        <td><select class="cell-in" data-i="${i}" data-k="form"><option value="domestic"${r.form==='domestic'?' selected':''}>داخلی</option><option value="cblr"${r.form==='cblr'?' selected':''}>CBLR</option><option value="ffiec002"${r.form==='ffiec002'?' selected':''}>FFIEC 002</option></select></td>
+        <td><input class="cell-in num" data-i="${i}" data-k="assets" value="${r.assets}"></td>
+        <td><input class="cell-in num" data-i="${i}" data-k="lev" value="${r.lev}"></td>
+        <td><input class="cell-in num" data-i="${i}" data-k="rbc" value="${r.rbc===null?'':r.rbc}"></td>
+        <td><input class="cell-in num" data-i="${i}" data-k="npl" value="${r.npl}"></td>
+        <td><input class="cell-in num" data-i="${i}" data-k="loanG" value="${r.loanG}"></td>
+        <td><input class="cell-in num" data-i="${i}" data-k="roa" value="${r.roa}"></td>
+        <td><button type="button" class="btn danger" style="padding:3px 8px" data-del="${i}">×</button></td>
+      </tr>`).join('')+`</tbody></table>`;
+  }else{
+    wrap.innerHTML=`<table><thead><tr><th>کد یکتا</th><th>تاریخ هشدار</th><th>سند مرجع</th><th>نقش مسئول</th><th>تصمیم</th><th>سنجه</th><th>اولیه</th><th>هدف</th><th>حذف</th></tr></thead><tbody>`
+      +ingStaging.map((r,i)=>`<tr>
+        <td><input class="cell-in mono" data-i="${i}" data-k="id" value="${r.id}"></td>
+        <td><input class="cell-in num" data-i="${i}" data-k="dt" value="${r.dt}"></td>
+        <td><input class="cell-in" data-i="${i}" data-k="ref" value="${r.ref.replace(/"/g,'&quot;')}"></td>
+        <td><input class="cell-in" data-i="${i}" data-k="role" value="${r.role.replace(/"/g,'&quot;')}"></td>
+        <td><select class="cell-in" data-i="${i}" data-k="choice"><option value="">—</option><option value="اقدام"${r.choice==='اقدام'?' selected':''}>اقدام</option><option value="پایش"${r.choice==='پایش'?' selected':''}>پایش</option><option value="تعویق"${r.choice==='تعویق'?' selected':''}>تعویق</option><option value="رد"${r.choice==='رد'?' selected':''}>رد</option></select></td>
+        <td><input class="cell-in" data-i="${i}" data-k="metric" value="${r.metric}"></td>
+        <td><input class="cell-in num" data-i="${i}" data-k="base" value="${r.base}"></td>
+        <td><input class="cell-in num" data-i="${i}" data-k="goal" value="${r.goal}"></td>
+        <td><button type="button" class="btn danger" style="padding:3px 8px" data-del="${i}">×</button></td>
+      </tr>`).join('')+`</tbody></table>`;
+  }
+}
+
+$('ingPreviewWrap').addEventListener('input',e=>{
+  const el=e.target;const i=+el.dataset.i, k=el.dataset.k;
+  if(!Number.isInteger(i)||!k||!ingStaging[i])return;
+  if(ingStagingMode==='screener'&&['assets','lev','npl','loanG','roa'].includes(k))ingStaging[i][k]=parseNum(el.value)??0;
+  else if(ingStagingMode==='screener'&&k==='rbc')ingStaging[i][k]=el.value.trim()===''?null:parseNum(el.value);
+  else ingStaging[i][k]=el.value;
+});
+$('ingPreviewWrap').addEventListener('click',e=>{
+  const d=e.target.dataset.del;
+  if(d!==undefined){ingStaging.splice(+d,1);renderIngPreview(['ردیف از پیش‌نمایش حذف شد.'])}
+});
+
+function runSmartRefine(rawText,sourceLabel='متن پیست‌شده'){
+  ingStagingMode=$('ingMode').value;
+  const out=ingStagingMode==='screener'?refineScreenerInput(rawText):refineLedgerInput(rawText);
+  ingStaging=out.rows;
+  renderIngPreview([`منبع: ${sourceLabel} ·`,...out.notes]);
+  if(ingStaging.length)showToast(`${ingStaging.length} ردیف با موفقیت پالایش شد.`,'ok');
+  else showToast('ردیف قابل استخراجی یافت نشد.','err');
+}
+
+$('ingParse').addEventListener('click',()=>runSmartRefine($('ingRaw').value,'باکس پیست هوشمند'));
+$('ingClearRaw').addEventListener('click',()=>{$('ingRaw').value='';$('ingFileMeta').textContent='پاک‌سازی شد.'});
+$('ingClearPrev').addEventListener('click',()=>{ingStaging=[];$('ingPreviewCard').style.display='none'});
+
+$('ingDemoFin').addEventListener('click',()=>{
+  $('ingMode').value='screener';
+  $('ingRaw').value=`نام بانک: بانک نمونهٔ الف (ایرانی)
+جمع دارایی: ۴۸۵۰
+نسبت اهرمی: ۵٫۴٪
+سرمایه موزون: ۷٫۸٪
+مطالبات غیرجاری: ۶٫۱٪
+رشد تسهیلات: -۲٫۸٪
+بازده دارایی: -۰٫۶۵٪
+
+Bank: Community CBLR Sample Bank (RC-R 31.a)
+Assets: 780
+Tier 1 Leverage: 9.2%
+NPL: 2.1%
+Loan Growth: 3.4%
+ROA: 0.95%`;
+  runSmartRefine($('ingRaw').value,'نمونهٔ متن مالی خام');
+});
+
+$('ingDemoLed').addEventListener('click',()=>{
+  $('ingMode').value='ledger';
+  $('ingRaw').value=`شماره حکم: FDIC-24-0063b
+تاریخ: 2024-09-12
+سند: FDIC-ORDER-12501
+مسئول: BOARD-CSB
+تصمیم: اقدام
+سنجه: LEV
+مقدار اولیه: 6.8
+هدف: 9.0`;
+  runSmartRefine($('ingRaw').value,'نمونهٔ حکم نظارتی خام');
+});
+
+async function handleUploadedFile(file){
+  if(!file)return;
+  const ext=(file.name.split('.').pop()||'').toLowerCase();
+  $('ingFileMeta').textContent=`در حال خواندن و پالایش آفلاین: ${file.name} (${file.size.toLocaleString('en-US')} بایت)...`;
+  try{
+    let text='';
+    if(ext==='xlsx'){
+      text=await extractXlsxToTsv(await file.arrayBuffer());
+    }else if(ext==='docx'){
+      text=await extractDocxToText(await file.arrayBuffer());
+    }else if(ext==='pdf'){
+      text=await extractPdfTextBasic(await file.arrayBuffer());
+      if(text.trim().length<20){
+        $('ingFileMeta').textContent=`فایل PDF (${file.name}) احتمالاً اسکن‌شده یا دارای فونت پیچیده است. متن آن را کپی و در باکس پیست کنید یا از observatory_universal_ingestor.py استفاده نمایید.`;
+        showToast('متن قابل استخراج مستقیم در این PDF یافت نشد (از باکس پیست یا اسکریپت پایتون استفاده کنید).','err');
+        return;
+      }
+    }else{
+      text=await file.text();
+    }
+    $('ingRaw').value=text;
+    $('ingFileMeta').textContent=`فایل «${file.name}» با موفقیت به‌صورت آفلاین خوانده و به پالایشگر ارسال شد.`;
+    runSmartRefine(text,file.name);
+  }catch(err){
+    $('ingFileMeta').textContent='خطا در خواندن فایل: '+err.message;
+    showToast('خطا در خواندن فایل: '+err.message,'err');
+  }
+}
+
+$('ingDrop').addEventListener('click',()=>$('ingFile').click());
+$('ingDrop').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('ingFile').click()}});
+$('ingDrop').addEventListener('dragover',e=>{e.preventDefault();$('ingDrop').classList.add('over')});
+$('ingDrop').addEventListener('dragleave',()=>$('ingDrop').classList.remove('over'));
+$('ingDrop').addEventListener('drop',e=>{e.preventDefault();$('ingDrop').classList.remove('over');if(e.dataTransfer.files[0])handleUploadedFile(e.dataTransfer.files[0])});
+$('ingFile').addEventListener('change',e=>{if(e.target.files[0])handleUploadedFile(e.target.files[0]);e.target.value=''});
+
+$('ingCommit').addEventListener('click',()=>{
+  if(!ingStaging.length)return showToast('ردیفی برای ارسال وجود ندارد.','err');
+  if(ingStagingMode==='screener'){
+    ingStaging.forEach(r=>screenerRows.push(evaluateBank(r)));
+    renderScreener();
+    switchTab('t3');
+    showToast(`${ingStaging.length} مؤسسه به غربالگر مالی (تب ۳) اضافه و ارزیابی شد.`,'ok');
+  }else{
+    const existing=new Set(bData.map(x=>x.id));
+    let added=0;
+    ingStaging.forEach((r,idx)=>{
+      let cid=(r.id||('CASE-'+Date.now()+'-'+idx)).replace(/[^A-Za-z0-9_.-]/g,'-');
+      while(existing.has(cid))cid+='-2';
+      existing.add(cid);
+      const dt=isValidDate(r.dt)?r.dt:todayStr();
+      const vals={};
+      if(r.role)vals.role=r.role;
+      if(r.choice)vals.choice=r.choice;
+      if(r.metric)vals.metric=r.metric;
+      if(r.base)vals.base=r.base;
+      if(r.goal)vals.goal=r.goal;
+      bData.push({id:cid,dt,ref:r.ref||'IMPORT-DOC',history:[]});
+      added++;
+    });
+    if(added){
+      const lastRec=ingStaging.at(-1);
+      bFocus=bData.at(-1).id;renderFieldApp();
+      ['role','choice','metric','base','goal'].forEach(k=>{if(lastRec[k]&&bEls[k])bEls[k].value=lastRec[k]});
+      switchTab('t4');showToast(`${added} پروندهٔ جدید در دفتر ۹محوری (تب ۴) ثبت و فیلدهای استخراج‌شده آمادهٔ تکمیل شد.`,'ok');
+    }
+  }
+  ingStaging=[];$('ingPreviewCard').style.display='none';
+});
+
+$('ingExportJson').addEventListener('click',()=>{
+  if(!ingStaging.length)return showToast('داده‌ای برای خروجی نیست.','err');
+  const raw=JSON.stringify({format:'BBS-SCJ-Universal-Import',mode:ingStagingMode,records:ingStaging},null,2);
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
+  a.download='BBS-SCJ-Cleaned-Import.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  showToast('فایل JSON پالایش‌شده ذخیره شد.','ok');
+});
+
+
+// ================= TAB 0: MONITORING GUIDE WIZARD =================
+const WIZ_PLANS = {
+  ir_bank: {
+    title: 'نقشهٔ راه پایش سلامت مالی و شکنندگی بانک ایرانی',
+    badge: 'غربالگر مالی + ورود هوشمند (تب ۶ و ۳)',
+    needs: [
+      'نام یا کد مستعار بانک (یا فهرست چند بانک)',
+      'جمع دارایی‌ها (واحد یکسان، مثلاً میلیارد ریال یا میلیون دلار)',
+      'نسبت اهرمی ردیف ۱ یا نسبت کفایت سرمایه (٪)',
+      'نسبت مطالبات غیرجاری به کل تسهیلات (NPL %)',
+      'نرخ رشد سالانه تسهیلات (٪) و بازده دارایی سالانه (ROA %)'
+    ],
+    where: [
+      'سامانهٔ کدال (codal.ir): صورت‌های مالی میان‌دوره‌ای یا سالانهٔ حسابرسی‌شده (ترازنامه، صورت سود و زیان و یادداشت‌های همراه «تسهیلات اعطایی» و «کفایت سرمایه»).',
+      'گزارش‌های نظارتی یا فایل اکسل داخلی ادارهٔ ریسک (در صورت استفاده درون‌سازمانی).',
+      'فرمت مناسب: فایل Excel (.xlsx)، Word (.docx)، CSV یا کپی مستقیم جدول/متن خلاصهٔ صورت مالی.'
+    ],
+    how: [
+      'روی دکمهٔ «ورود مستقیم داده‌های مالی» در پایین بزنید تا تب ۶ با مقصد «غربالگر مالی» باز شود.',
+      'یا فایل Excel/Word/CSV را آپلود کنید، یا متن/جدول کپی‌شده را در باکس پیست بریزید و روی «پالایش هوشمند» بزنید.',
+      'پس از تأیید جدول پیش‌نمایش، رصدخانه به‌طور خودکار امتیاز ریسک (۰ تا ۱۰۰) و پرچم‌های فرسایش اعتباری و واگرایی سودآوری را در تب ۳ محاسبه می‌کند.'
+    ],
+    primaryBtn: {label:'رفتن به ورود هوشمند (حالت مالی)', action:()=>{$('ingMode').value='screener';switchTab('t6')}},
+    secBtn: {label:'ورود دستی مستقیم در غربالگر (تب ۳)', action:()=>switchTab('t3')}
+  },
+  us_bank: {
+    title: 'نقشهٔ راه پایش بانک آمریکایی / بین‌المللی (CBLR و FFIEC 002)',
+    badge: 'مسیریابی هوشمند فرم‌های گزارش‌دهی (تب ۶ و ۳)',
+    needs: [
+      'نام بانک و در صورت موجود بودن شناسهٔ CERT',
+      'نوع فرم گزارش‌دهی: استاندارد داخلی (FFIEC 031/041)، بانک اجتماعی اهرمی (CBLR / RC-R 31.a) یا شعبهٔ خارجی (FFIEC 002)',
+      'دارایی کل، نسبت اهرمی ردیف ۱ (Tier 1 Leverage)، سرمایهٔ موزون (RBC1RWAJ — در CBLR خالی بگذارید)، NPL، رشد وام و ROA'
+    ],
+    where: [
+      'پورتال رسمی FFIEC CDR (cdr.ffiec.gov) یا FDIC BankFind Suite / SDI (گزارش Call Report و UBPR).',
+      'خروجی جدول Excel (.xlsx) یا CSV، یا کپی مستقیم ردیف‌های گزارش UBPR در باکس پیست.'
+    ],
+    how: [
+      'فایل یا متن را در تب ۶ وارد کنید؛ پالایشگر به‌طور خودکار کلیدواژه‌های CBLR و FFIEC 002 را تشخیص می‌دهد.',
+      'شعب خارجی (FFIEC 002) پیش از امتیازدهی جدا می‌شوند تا اهرم صفر آن‌ها به خطا پرچم سرمایه نخورد، و بانک‌های CBLR بابت نبود RBC1RWAJ جریمه نمی‌شوند.'
+    ],
+    primaryBtn: {label:'ورود فایل یا جدول Call Report (تب ۶)', action:()=>{$('ingMode').value='screener';switchTab('t6')}},
+    secBtn: {label:'مشاهدهٔ نمونه‌های CBLR / FFIEC 002 (تب ۳)', action:()=>switchTab('t3')}
+  },
+  self_corr: {
+    title: 'نقشهٔ راه پایش رفتار سازمانی و خوداصلاحی پس از هشدار (معماری ۹محوری)',
+    badge: 'ستون سوم — دفتر ضددستکاری Link 01 (تب ۶ و ۴)',
+    needs: [
+      'کد یکتای پرونده، تاریخ هشدار (میلادی YYYY-MM-DD) و شناسهٔ سند هشدار',
+      'کد نقش مسئول، تاریخ تأیید دریافت (آگاهی) و سند دریافت',
+      'نتیجهٔ تصمیم (اقدام / پایش / تعویق / رد)، تاریخ تصمیم و تاریخ اجرای واقعی با اسناد مستقل',
+      'سنجهٔ مالی قفل‌شده (مثلاً LEV)، مقدار اولیه، هدف عددی، دو مشاهدهٔ متوالی پس از اجرا، سنجهٔ جانبی انتقال خطر و تأیید بازبین مستقل (reviewer ≠ role)'
+    ],
+    where: [
+      'برای مطالعهٔ آرشیوی علنی: پایگاه احکام رسمی FDIC ED&O، گزارش‌های بررسی زیان مادی (MLR) و گزارش‌های بازبینی فدرال رزرو.',
+      'برای پایش درون‌سازمانی: صورت‌جلسات مصوب هیئت‌مدیره و کمیتهٔ ریسک، مکاتبات نظارتی و گزارش‌های حسابرسی داخلی.',
+      'فرمت مناسب: فایل Word/PDF متنی، JSON پشتیبان قبلی، یا پیست متن خلاصهٔ حکم/مصوبه در تب ۶.'
+    ],
+    how: [
+      'در تب ۶ حالت «پرونده‌های خوداصلاحی» را انتخاب و متن یا فایل را وارد کنید تا فیلدهای اولیه استخراج و مستقیم به فرم تب ۴ منتقل شوند.',
+      'یا مستقیماً در تب ۴ هشدار را اضافه کنید و پس از تکمیل شواهد، دکمهٔ «ذخیرهٔ پشتیبان JSON» را برای نگهداری محلی بزنید.'
+    ],
+    primaryBtn: {label:'استخراج خودکار پرونده از متن/فایل (تب ۶)', action:()=>{$('ingMode').value='ledger';switchTab('t6')}},
+    secBtn: {label:'ورود مستقیم به دفتر ۹محوری (تب ۴)', action:()=>switchTab('t4')}
+  },
+  audit_cmp: {
+    title: 'ممیزی مقایسه‌ای مدل‌های هشدار زودهنگام (Combo، v5 و Gradient Boosting)',
+    badge: 'دادهٔ کامل ۳۸ سناریو آماده درون نرم‌افزار (تب ۱)',
+    needs: [
+      'برای بررسی نتایج منتشرشده، نیاز به هیچ فایل اضافه‌ای نیست — هر ۳۸ سناریوی واقعی از فایل BBS-5-vs-GB-Audit.csv داخل رصدخانه بارگذاری شده است.',
+      'فقط اگر بخواهید بازآزمایی ۱۰سالهٔ ۵۲۳ هزار ردیفی را از صفر روی کامپیوتر خودتان تکرار کنید، به آرشیو خام FDIC روی سیستم شخصی‌تان نیاز دارید.'
+    ],
+    where: [
+      'درون همین اپلیکیشن (تب ۱) و نسخهٔ خام جدول در پوشهٔ 03_Data_and_Audits بستهٔ زیپ پشتیبان.'
+    ],
+    how: [
+      'به تب ۱ بروید و با تغییر افق پیش‌بینی (۰–۶ تا ۰–۲۴ ماه)، ظرفیت بازرسی (۵٪، ۱٪، ۰٫۵٪) و تیک «حذف ۲۰۲۳»، مقایسهٔ دقیق تعدادی، پوشش دارایی و آزمون زوجی p را مشاهده کنید.'
+    ],
+    primaryBtn: {label:'باز کردن ممیزی مالی ۳۸ سناریو (تب ۱)', action:()=>switchTab('t1')},
+    secBtn: null
+  },
+  fdic_hist: {
+    title: 'بررسی ۵۲ حکم نظارتی واقعی FDIC (۲۰۱۶–۲۰۲۵) و یافته‌های Link 01',
+    badge: 'دادهٔ کامل ۵۲ پرونده + لینک PDF رسمی آماده (تب ۲)',
+    needs: [
+      'نیاز به بارگذاری فایل جدید نیست — هر ۵۲ پروندهٔ رسمی (شامل ۲۶ حکم احتیاطی و اصلاح شناسهٔ CERT 12501) در رصدخانه موجود است.',
+      'کافی است نام بانک، ایالت، شماره Docket یا CERT مورد نظرتان را در کادر جستجو بنویسید.'
+    ],
+    where: [
+      'درون تب ۲ همین نرم‌افزار (به‌همراه لینک مستقیم هر PDF در وب‌سایت رسمی FDIC) و فایل timing_by_docket.csv در پوشهٔ 03_Data_and_Audits بستهٔ زیپ.'
+    ],
+    how: [
+      'به تب ۲ بروید و بر اساس موضوع حکم (احتیاطی، BSA، مصرف‌کننده، فناوری)، نوع حکم (Consent / PCA) یا میزان پیش‌نگری مدل Core (≥۹۰ یا ≥۱۸۰ روز) فیلتر کنید.'
+    ],
+    primaryBtn: {label:'باز کردن ۵۲ پروندهٔ رسمی FDIC (تب ۲)', action:()=>switchTab('t2')},
+    secBtn: null
+  },
+  hash_rc1: {
+    title: 'راستی‌آزمایی اصالت فایل‌ها (SHA-256) و تقویم رسمی پیش‌ثبت RC1',
+    badge: 'محاسبه‌گر آفلاین Web Crypto + دفتر هش رسمی (تب ۵)',
+    needs: [
+      'هر فایلی که می‌خواهید اصالت و تغییرنکردن آن را اثبات کنید (مانند فایل خصوصی FQ3.csv، بستهٔ BBS-4.3.zip یا پروتکل‌های پیش‌ثبت).'
+    ],
+    where: [
+      'از پوشهٔ آرشیو محلی روی سیستم شخصی شما یا بستهٔ ثبت‌شده در OSF / Zenodo.'
+    ],
+    how: [
+      'در تب ۵ فایل مورد نظر را انتخاب کنید؛ مرورگر بدون ارسال فایل به اینترنت، اثر انگشت SHA-256 آن را محاسبه و با دفتر ۶ هش رسمی ثبت‌شده تطبیق می‌دهد.'
+    ],
+    primaryBtn: {label:'رفتن به راستی‌آزمایی هش و تقویم RC1 (تب ۵)', action:()=>switchTab('t5')},
+    secBtn: null
+  }
+};
+
+function renderWiz(key, customNote=''){
+  const p=WIZ_PLANS[key]||WIZ_PLANS.ir_bank;
+  document.querySelectorAll('#wizChoices .wiz-btn').forEach(b=>b.classList.toggle('active',b.dataset.wiz===key));
+  $('wizOut').innerHTML=`
+    <div class="head-top" style="margin-bottom:8px">
+      <h2 style="margin:0">${p.title}</h2>
+      <span class="tag info">${p.badge}</span>
+    </div>
+    ${customNote?`<div class="callout">${customNote}</div>`:''}
+    <div class="two-col" style="margin-top:10px">
+      <div class="callout" style="margin:0">
+        <strong>۱. دقیقاً چه اطلاعات و فایل‌هایی نیاز دارید؟</strong>
+        <ul class="step-list">${p.needs.map(x=>`<li>${x}</li>`).join('')}</ul>
+      </div>
+      <div class="callout warn" style="margin:0">
+        <strong>۲. از کجا و به چه شکل آن‌ها را فراهم کنید؟</strong>
+        <ul class="step-list">${p.where.map(x=>`<li>${x}</li>`).join('')}</ul>
+      </div>
+    </div>
+    <div class="card" style="margin:12px 0 0;background:#fbfdfe">
+      <h3>۳. چگونه به رصدخانه ارائه دهید؟</h3>
+      <ol class="step-list">${p.how.map(x=>`<li>${x}</li>`).join('')}</ol>
+      <div class="btn-row" style="margin-top:12px">
+        <button type="button" class="btn" id="wizGo1">${p.primaryBtn.label}</button>
+        ${p.secBtn?`<button type="button" class="btn sec" id="wizGo2">${p.secBtn.label}</button>`:''}
+      </div>
+    </div>
+  `;
+  $('wizGo1').addEventListener('click',p.primaryBtn.action);
+  if(p.secBtn)$('wizGo2').addEventListener('click',p.secBtn.action);
+}
+
+function classifyWizQuery(q){
+  const s=normAll(q).toLowerCase();
+  if(/هش|sha|اصالت|قفل|تقویم|rc1|fq3|پیش.?ثبت|hash/.test(s))return 'hash_rc1';
+  if(/خوداصلاح|رفتار|۹.?محور|9.?محور|مصوبه|هیئت.?مدیره|آگاهی|بازبین|link\s*01|mlr|لینک/.test(s))return 'self_corr';
+  if(/مقایسه|ممیزی|combo|gradient|gb|بوستینگ|v5|نسخه\s*5|ظرفیت/.test(s))return 'audit_cmp';
+  if(/52|۵۲|احکام|دیکت|docket|ed&o|توافقی|pca|سوابق\s*fdic/.test(s))return 'fdic_hist';
+  if(/cblr|ffiec|call\s*report|ubpr|آمریکا|خارجی|شعبه/.test(s))return 'us_bank';
+  return 'ir_bank';
+}
+
+document.querySelectorAll('#wizChoices .wiz-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>renderWiz(btn.dataset.wiz));
+});
+$('wizAsk').addEventListener('click',()=>{
+  const q=$('wizQuery').value.trim();
+  if(!q)return showToast('لطفاً هدف پایش خود را بنویسید یا یکی از گزینه‌ها را انتخاب کنید.','err');
+  const k=classifyWizQuery(q);
+  renderWiz(k,`بر اساس درخواست شما («${q}»)، بهترین مسیر پیشنهادی رصدخانه در ادامه آماده شده است:`);
+});
+$('wizQuery').addEventListener('keydown',e=>{if(e.key==='Enter')$('wizAsk').click()});
+renderWiz('ir_bank');
+
+
+// ================= BILINGUAL ENGINE (FA <-> EN) =================
+let CUR_LANG = 'fa';
+let CUR_WIZ_KEY = 'ir_bank';
+
+const I18N_UI = {
+  fa: {
+    title: 'رصدخانهٔ جهانی ریسک رفتار سازمانی | BBS-SCJ Unified RC1',
+    hdrTitle: 'رصدخانهٔ جهانی ریسک رفتار سازمانی در نظام بانکی',
+    hdrSub: 'نسخهٔ یکپارچهٔ آفلاین — تلفیق ستون مالی (v5 / Combo)، ستون احکام نظارتی (4.3 Core / ED&O) و سامانهٔ ۹محوری خوداصلاحی سازمانی',
+    pAuthors: 'نویسندگان: علی کرمی، سروش حیدرپور، فاطمه مصدق',
+    pDate: 'تاریخ قفل مرجع: ۲۱ دسامبر ۲۰۲۶',
+    pOffline: 'بدون نیاز به اینترنت',
+    tabs: {
+      t0: '۰. راهنمای پایش (چه می‌خواهید بسنجید؟)',
+      t1: '۱. ممیزی مالی (v5 / Combo / GB)',
+      t2: '۲. احکام FDIC و خوداصلاحی (Link 01)',
+      t3: '۳. غربالگر آفلاین بانک و CBLR',
+      t4: '۴. دفتر ۹محوری رفتار سازمانی',
+      t5: '۵. پروتکل RC1 و راستی‌آزمایی هش',
+      t6: '۶. ورود هوشمند داده (فایل / پیست)'
+    },
+    wizHead: 'چه چیزی را می‌خواهید پایش کنید؟',
+    wizSub: 'هدف پایش خود را به زبان ساده بنویسید یا یکی از ۶ سناریوی زیر را انتخاب کنید تا رصدخانه دقیقاً بگوید به چه اطلاعات و فایل‌هایی نیاز دارد، از کجا آن‌ها را تهیه کنید و چگونه وارد نرم‌افزار نمایید.',
+    wizPh: 'هدفتان از پایش را اینجا بنویسید و اینتر بزنید...',
+    wizAsk: 'دریافت نقشهٔ راه و فایل‌های مورد نیاز',
+    wizCards: {
+      ir_bank: ['۱. پایش سلامت مالی بانک ایرانی', 'صورت مالی کدال، کفایت سرمایه، NPL و شکنندگی'],
+      us_bank: ['۲. پایش بانک آمریکایی / بین‌المللی', 'Call Report، تفکیک CBLR و شعب خارجی FFIEC 002'],
+      self_corr: ['۳. پایش خوداصلاحی و رفتار سازمانی', 'معماری ۹محوری Link 01، احکام نظارتی و ممیزی اسناد'],
+      audit_cmp: ['۴. مقایسهٔ مدل‌های هشدار زودهنگام', 'ممیزی ۳۸ سناریوی واقعی Combo، v5 و GB'],
+      fdic_hist: ['۵. بررسی پرونده‌های رسمی FDIC', 'جستجو در ۵۲ حکم واقعی (۲۰۱۶–۲۰۲۵) و پیش‌نگری‌ها'],
+      hash_rc1: ['۶. راستی‌آزمایی اصالت فایل و قفل RC1', 'بررسی اثر انگشت SHA-256 و تقویم ۱۲فصلی F1']
+    },
+    t1Head: 'ستون اول — ممیزی مقایسه‌ای بازآزمایی مالی (دادهٔ واقعی ۳۸ سناریو)',
+    t2Head: 'ستون دوم — پیوند هشدار مالی با احکام واقعی FDIC و خوداصلاحی سرمایه (Link 01)',
+    t3Head: 'غربالگر آفلاین بانک — مسیریابی هوشمند CBLR و FFIEC 002',
+    t4Head: 'ستون سوم — دفتر عملیاتی ۹محوری خوداصلاحی سازمانی (BBS-SCJ Field 01)',
+    t5HeadA: 'معماری یکپارچه و تقویم رسمی RC1 / F1',
+    t5HeadB: 'راستی‌آزمایی آفلاین اثر انگشت فایل‌ها (SHA-256)',
+    t6Head: 'مرکز ورود و پالایش هوشمند داده (دو مسیر کاملاً آفلاین)',
+    t6DropTitle: 'فایل را اینجا رها کنید یا برای انتخاب کلیک کنید',
+    t6DropSub: 'پشتیبانی آفلاین: Excel (.xlsx)، Word (.docx)، CSV، TSV، JSON، TXT و PDF متنی استاندارد',
+    ingParse: 'پالایش و استخراج هوشمند',
+    ingDemoFin: 'نمونهٔ متن مالی خام',
+    ingDemoLed: 'نمونهٔ حکم نظارتی خام',
+    ingClearRaw: 'پاک‌سازی',
+    ingCommit: 'تأیید و ارسال به مقصد',
+    ingExportJson: 'خروجی JSON پالایش‌شده',
+    ingClearPrev: 'لغو پیش‌نمایش',
+    sAdd: 'افزودن و تحلیل بانک',
+    sJumpIngest: 'ورود هوشمند (Excel / Word / PDF / پیست)',
+    sDemo: 'بارگذاری ۴ نمونهٔ آموزشی',
+    sExport: 'خروجی CSV نتایج',
+    sClear: 'پاک‌سازی جدول',
+    bLoadReal: 'بارگذاری ۴ پروندهٔ علنی مستند (Link 01)',
+    bLoadDemo: 'نمونهٔ ساختگی آموزشی',
+    bJumpIngest: 'ورود هوشمند از فایل یا متن خام',
+    bBackup: 'ذخیرهٔ پشتیبان JSON',
+    bPrint: 'چاپ گزارش',
+    bClear: 'دفتر تازه'
+  },
+  en: {
+    title: 'BBS-SCJ Global Behavioral Risk Observatory | Unified RC1',
+    hdrTitle: 'BBS-SCJ Global Behavioral Risk Observatory',
+    hdrSub: '100% Offline Unified Edition — Financial Pillar (v5 / Combo), Enforcement Pillar (4.3 Core / ED&O), and 9-Module Organizational Self-Correction Ledger',
+    pAuthors: 'Authors: Ali Karami, Soroush Heydarpour, Fatemeh Mosadegh',
+    pDate: 'Reference Lock: Dec 21, 2026',
+    pOffline: '100% Offline',
+    tabs: {
+      t0: '0. Monitoring Guide (Start)',
+      t1: '1. Financial Audit (v5 / Combo / GB)',
+      t2: '2. FDIC Orders & Link 01',
+      t3: '3. Offline Bank & CBLR Screener',
+      t4: '4. 9-Module Behavioral Ledger',
+      t5: '5. RC1 Protocol & SHA-256',
+      t6: '6. Smart Data Import (File / Paste)'
+    },
+    wizHead: 'What would you like to monitor?',
+    wizSub: 'Describe your monitoring goal in plain language or select one of the 6 scenarios below. The Observatory will tell you exactly which files and indicators are required, where to source them, and how to load them.',
+    wizPh: 'Describe what you want to monitor and press Enter...',
+    wizAsk: 'Get Roadmap & Required Files',
+    wizCards: {
+      ir_bank: ['1. Domestic / Iranian Bank Fragility', 'Codal financial statements, capital adequacy, NPL & ROA'],
+      us_bank: ['2. US / International Bank Screening', 'Call Report, CBLR routing & FFIEC 002 foreign branches'],
+      self_corr: ['3. Post-Warning Organizational Self-Correction', '9-module Link 01 ledger, enforcement & archival audit'],
+      audit_cmp: ['4. Early-Warning Model Horse-Race', '38 real backtest scenarios: Combo vs. v5 vs. GB'],
+      fdic_hist: ['5. Official FDIC Enforcement History', 'Search 52 verified orders (2016–2025) & lead times'],
+      hash_rc1: ['6. Pre-Registration & SHA-256 Integrity', 'Verify local file hashes & RC1 12-quarter F1 calendar']
+    },
+    t1Head: 'Pillar 1 — Comparative Financial Backtest Audit (38 Verified Scenarios)',
+    t2Head: 'Pillar 2 — FDIC Enforcement Orders & Numeric Capital Self-Correction (Link 01)',
+    t3Head: 'Offline Bank Screener — Smart CBLR & FFIEC 002 Routing',
+    t4Head: 'Pillar 3 — 9-Module Organizational Self-Correction Ledger (BBS-SCJ Field 01)',
+    t5HeadA: 'Unified RC1 Architecture & 12-Quarter F1 Calendar',
+    t5HeadB: 'Offline SHA-256 File Integrity Verifier',
+    t6Head: 'Universal Dual-Path Data Ingestion & Smart Refiner (100% Offline)',
+    t6DropTitle: 'Drop a file here or click to browse',
+    t6DropSub: 'Offline support: Excel (.xlsx), Word (.docx), CSV, TSV, JSON, TXT & standard text PDF',
+    ingParse: 'Smart Clean & Extract',
+    ingDemoFin: 'Load Sample Financial Text',
+    ingDemoLed: 'Load Sample Enforcement Text',
+    ingClearRaw: 'Clear',
+    ingCommit: 'Confirm & Send to Target',
+    ingExportJson: 'Export Cleaned JSON',
+    ingClearPrev: 'Discard Preview',
+    sAdd: 'Add & Analyze Bank',
+    sJumpIngest: 'Smart Import (Excel / Word / PDF / Paste)',
+    sDemo: 'Load 4 Training Samples',
+    sExport: 'Export Results CSV',
+    sClear: 'Clear Table',
+    bLoadReal: 'Load 4 Documented Public Cases (Link 01)',
+    bLoadDemo: 'Load Synthetic Training Sample',
+    bJumpIngest: 'Smart Import from File or Raw Text',
+    bBackup: 'Save JSON Backup',
+    bPrint: 'Print Report',
+    bClear: 'New Blank Ledger'
+  }
+};
+
+const WIZ_PLANS_EN = {
+  ir_bank: {
+    title: 'Roadmap: Domestic / Iranian Bank Financial Health & Fragility',
+    badge: 'Financial Screener + Smart Import (Tabs 6 & 3)',
+    needs: [
+      'Bank name or anonymized identifier (single bank or multi-bank table)',
+      'Total Assets (consistent unit, e.g., billion IRR or million USD)',
+      'Tier 1 Leverage Ratio or Capital Adequacy Ratio (%)',
+      'Non-Performing Loans ratio (NPL %)',
+      'Annual Loan Growth (%) and Annualized Return on Assets (ROA %)'
+    ],
+    where: [
+      'Codal portal (codal.ir): audited annual or interim financial statements (Balance Sheet, Income Statement, and Loans / Capital Adequacy notes).',
+      'Internal Risk Department supervisory Excel sheets or Word/PDF regulatory briefs.',
+      'Supported formats: Excel (.xlsx), Word (.docx), CSV, or direct copy-paste of raw tables/text.'
+    ],
+    how: [
+      'Click "Open Smart Import (Financial Mode)" below to jump directly to Tab 6.',
+      'Upload your file or paste the raw financial text/table, then click "Smart Clean & Extract".',
+      'Review the editable preview table and click "Confirm & Send" to compute risk scores (0–100) and credit-erosion / divergence flags in Tab 3.'
+    ],
+    primaryBtn: {label:'Open Smart Import (Financial Mode)', action:()=>{$('ingMode').value='screener';switchTab('t6')}},
+    secBtn: {label:'Manual Entry in Screener (Tab 3)', action:()=>switchTab('t3')}
+  },
+  us_bank: {
+    title: 'Roadmap: US / International Bank Screening (CBLR & FFIEC 002)',
+    badge: 'Call Report & Form Routing (Tabs 6 & 3)',
+    needs: [
+      'Bank name and optional FDIC CERT number',
+      'Reporting form type: Domestic (FFIEC 031/041), Community Bank Leverage Ratio (CBLR / RC-R 31.a), or Foreign Branch/Agency (FFIEC 002)',
+      'Total Assets, Tier 1 Leverage, RBC1RWAJ (leave blank for CBLR), NPL, Loan Growth, and ROA'
+    ],
+    where: [
+      'FFIEC Central Data Repository (cdr.ffiec.gov) or FDIC BankFind Suite / SDI (Call Reports & UBPR).',
+      'Export as Excel (.xlsx) or CSV, or copy-paste UBPR rows directly into the Smart Paste box.'
+    ],
+    how: [
+      'Upload or paste into Tab 6; the refiner automatically detects CBLR and FFIEC 002 markers.',
+      'Foreign branches (FFIEC 002) are routed out before scoring so zero-leverage artifacts never trigger false capital flags, and CBLR banks are not penalized for missing RBC1RWAJ.'
+    ],
+    primaryBtn: {label:'Import Call Report File or Table (Tab 6)', action:()=>{$('ingMode').value='screener';switchTab('t6')}},
+    secBtn: {label:'View CBLR / FFIEC 002 Demos (Tab 3)', action:()=>switchTab('t3')}
+  },
+  self_corr: {
+    title: 'Roadmap: Organizational Self-Correction & Behavioral Audit (9-Module)',
+    badge: 'Pillar 3 — Tamper-Evident Link 01 Ledger (Tabs 6 & 4)',
+    needs: [
+      'Unique Case ID, Warning Date (YYYY-MM-DD), and Warning Document Ref',
+      'Accountable Role ID, Verified Receipt Date (Awareness), and Receipt Ref',
+      'Decision (Action / Monitor / Defer / Reject), Decision Date, and Independent Execution Date + Ref',
+      'Locked Metric & Target, 2 Consecutive Post-Action Checkpoints, Risk-Shifting Guardrail, and Independent Reviewer (reviewer != role)'
+    ],
+    where: [
+      'Public Archival Audit: FDIC Enforcement Decisions & Orders (ED&O), Material Loss Reviews (MLR), and Federal Reserve supervisory reviews.',
+      'Internal Governance: Board / Risk Committee minutes, regulatory correspondence, and internal audit sign-offs.',
+      'Formats: Word/PDF text, prior JSON backup, or raw supervisory text pasted into Tab 6.'
+    ],
+    how: [
+      'Open Tab 6 in "Self-Correction Ledger" mode to auto-extract docket IDs, dates, roles, and numeric targets directly into Tab 4.',
+      'Complete document references in Tab 4 and export a local JSON backup anytime.'
+    ],
+    primaryBtn: {label:'Auto-Extract Case from File / Text (Tab 6)', action:()=>{$('ingMode').value='ledger';switchTab('t6')}},
+    secBtn: {label:'Open 9-Module Ledger Directly (Tab 4)', action:()=>switchTab('t4')}
+  },
+  audit_cmp: {
+    title: 'Comparative Early-Warning Audit (Combo vs. v5 vs. Gradient Boosting)',
+    badge: 'All 38 Verified Scenarios Pre-Loaded (Tab 1)',
+    needs: [
+      'No external file required — all 38 audited scenarios from BBS-5-vs-GB-Audit.csv are embedded offline.',
+      'Only full 10-year Python replication from scratch requires your local historical FDIC panel.'
+    ],
+    where: ['Embedded directly in Tab 1 and included as CSV in 03_Data_and_Audits/ of the supporting ZIP.'],
+    how: ['Switch to Tab 1 and toggle Horizon (0–6m to 0–24m), Inspection Capacity (5%, 1%, 0.5%), Cohort, and Exclude-2023 to inspect counts, asset coverage, and paired p-values.'],
+    primaryBtn: {label:'Open 38-Scenario Financial Audit (Tab 1)', action:()=>switchTab('t1')},
+    secBtn: null
+  },
+  fdic_hist: {
+    title: 'Official FDIC Enforcement History (52 Orders, 2016–2025) & Link 01',
+    badge: '52 Verified Orders + Direct FDIC PDF Links (Tab 2)',
+    needs: [
+      'No upload required — all 52 orders (including 26 prudential orders and the CERT 12501 correction) are pre-loaded.',
+      'Search by Bank Name, State, Docket Number, or CERT.'
+    ],
+    where: ['Embedded in Tab 2 with direct official FDIC PDF links, plus timing_by_docket.csv in 03_Data_and_Audits/.'],
+    how: ['Open Tab 2 and filter by Topic (Prudential, BSA, Consumer, Tech), Action Type (Consent / PCA), or Core lead time (>=90d / >=180d).'],
+    primaryBtn: {label:'Open 52 Official FDIC Orders (Tab 2)', action:()=>switchTab('t2')},
+    secBtn: null
+  },
+  hash_rc1: {
+    title: 'Offline SHA-256 Integrity Verification & RC1 F1 Calendar',
+    badge: 'Local Web Crypto Verifier + Official Registry (Tab 5)',
+    needs: ['Any local archive or forecast file you want to verify (e.g., FQ3.csv, BBS-4.3.zip, or pre-registration protocols).'],
+    where: ['From your local archive folder or published OSF / Zenodo release.'],
+    how: ['Open Tab 5 and select the file; your browser computes its SHA-256 locally without network transfer and checks it against the 6 registered official hashes.'],
+    primaryBtn: {label:'Open SHA-256 Verifier & RC1 Calendar (Tab 5)', action:()=>switchTab('t5')},
+    secBtn: null
+  }
+};
+
+// Patch renderWiz to support active language
+const _origRenderWiz = renderWiz;
+renderWiz = function(key, customNote=''){
+  CUR_WIZ_KEY = key || 'ir_bank';
+  const isEn = CUR_LANG === 'en';
+  const p = (isEn ? WIZ_PLANS_EN : WIZ_PLANS)[CUR_WIZ_KEY] || (isEn ? WIZ_PLANS_EN.ir_bank : WIZ_PLANS.ir_bank);
+  document.querySelectorAll('#wizChoices .wiz-btn').forEach(b=>b.classList.toggle('active',b.dataset.wiz===CUR_WIZ_KEY));
+  const h1 = isEn ? '1. Required Files & Indicators' : '۱. دقیقاً چه اطلاعات و فایل‌هایی نیاز دارید؟';
+  const h2 = isEn ? '2. Where & How to Source Them' : '۲. از کجا و به چه شکل آن‌ها را فراهم کنید؟';
+  const h3 = isEn ? '3. How to Feed into the Observatory' : '۳. چگونه به رصدخانه ارائه دهید؟';
+  $('wizOut').innerHTML=`
+    <div class="head-top" style="margin-bottom:8px">
+      <h2 style="margin:0">${p.title}</h2>
+      <span class="tag info">${p.badge}</span>
+    </div>
+    ${customNote?`<div class="callout">${customNote}</div>`:''}
+    <div class="two-col" style="margin-top:10px">
+      <div class="callout" style="margin:0">
+        <strong>${h1}</strong>
+        <ul class="step-list">${p.needs.map(x=>`<li>${x}</li>`).join('')}</ul>
+      </div>
+      <div class="callout warn" style="margin:0">
+        <strong>${h2}</strong>
+        <ul class="step-list">${p.where.map(x=>`<li>${x}</li>`).join('')}</ul>
+      </div>
+    </div>
+    <div class="card" style="margin:12px 0 0;background:#fbfdfe">
+      <h3>${h3}</h3>
+      <ol class="step-list">${p.how.map(x=>`<li>${x}</li>`).join('')}</ol>
+      <div class="btn-row" style="margin-top:12px">
+        <button type="button" class="btn" id="wizGo1">${p.primaryBtn.label}</button>
+        ${p.secBtn?`<button type="button" class="btn sec" id="wizGo2">${p.secBtn.label}</button>`:''}
+      </div>
+    </div>
+  `;
+  $('wizGo1').addEventListener('click',p.primaryBtn.action);
+  if(p.secBtn)$('wizGo2').addEventListener('click',p.secBtn.action);
+};
+
+function applyLanguage(lang){
+  CUR_LANG = lang === 'en' ? 'en' : 'fa';
+  const d = I18N_UI[CUR_LANG];
+  document.documentElement.lang = CUR_LANG;
+  document.documentElement.dir = CUR_LANG === 'en' ? 'ltr' : 'rtl';
+  document.title = d.title;
+  $('langFa').classList.toggle('active', CUR_LANG === 'fa');
+  $('langEn').classList.toggle('active', CUR_LANG === 'en');
+  ['hdrTitle','hdrSub','pAuthors','pDate','pOffline','wizAsk','ingParse','ingDemoFin','ingDemoLed','ingClearRaw','ingCommit','ingExportJson','ingClearPrev','sAdd','sJumpIngest','sDemo','sExport','sClear','bLoadReal','bLoadDemo','bJumpIngest','bBackup','bPrint','bClear'].forEach(id=>{
+    if($(id) && d[id]) $(id).textContent = d[id];
+  });
+  Object.entries(d.tabs).forEach(([tabId, label])=>{
+    const btn = document.querySelector(`#mainTabs button[data-tab="${tabId}"]`);
+    if(btn) btn.textContent = label;
+  });
+  const setQ = (sel, txt) => { const el = document.querySelector(sel); if(el) el.textContent = txt; };
+  setQ('#t0 > .card h2', d.wizHead);
+  setQ('#t0 > .card > p.muted', d.wizSub);
+  if($('wizQuery')) $('wizQuery').placeholder = d.wizPh;
+  Object.entries(d.wizCards).forEach(([k, [t, sub]])=>{
+    const b = document.querySelector(`#wizChoices button[data-wiz="${k}"]`);
+    if(b){ b.querySelector('strong').textContent = t; b.querySelector('span').textContent = sub; }
+  });
+  setQ('#t1 > .card h2', d.t1Head);
+  setQ('#t2 > .card h2', d.t2Head);
+  setQ('#t3 > .card h2', d.t3Head);
+  setQ('#t4 > .card h2', d.t4Head);
+  const t5h = document.querySelectorAll('#t5 .card h2');
+  if(t5h[0]) t5h[0].textContent = d.t5HeadA;
+  if(t5h[1]) t5h[1].textContent = d.t5HeadB;
+  setQ('#t6 > .card h2', d.t6Head);
+  setQ('#ingDrop strong', d.t6DropTitle);
+  setQ('#ingDrop span', d.t6DropSub);
+  // Translate #wizLabel & remaining labels/subtitles across all tabs
+  const extraText = {
+    fa: {
+      wizLabel: 'پاسخ شما (مثلاً: «می‌خواهم سلامت مالی یک بانک ایرانی را از صورت مالی کدال بررسی کنم» یا «بررسی خوداصلاحی بعد از حکم نظارتی»)',
+      t6Sub: 'داده‌های مالی یا پرونده‌های نظارتی خود را از هر دو مسیر (آپلود مستقیم فایل یا پیست کلی متن خام) وارد کنید. موتور پالایش داخلی به‌طور خودکار اعداد فارسی/عربی را استانداردسازی، جدول‌ها و برچسب‌های فارسی/انگلیسی را استخراج و پیش از ثبت نهایی برای ویرایش نمایش می‌دهد.',
+      t6H3a: 'مسیر اول — آپلود مستقیم انواع فایل',
+      t6H3b: 'مسیر دوم — پیست کلی متن یا جدول خام',
+      t6RawPh: 'متن کامل صورت مالی، جدول کپی‌شده از اکسل/ورد، گزارش نظارتی یا داده‌های کلید-مقدار (فارسی یا انگلیسی) را اینجا پیست کنید...',
+      t6ModeOpt0: '۱. داده‌های مالی و غربالگری بانک‌ها (ارسال به تب ۳ — CBLR / FFIEC 002)',
+      t6ModeOpt1: '۲. پرونده‌های خوداصلاحی و احکام نظارتی (ارسال به تب ۴ — دفتر ۹محوری)',
+      t6PdfNote: 'نکتهٔ فنی PDF: فایل‌های .xlsx، .docx و .csv به‌طور کامل و آفلاین بازگشایی می‌شوند. اگر فایل PDF شما اسکن‌شده (تصویری) یا دارای فونت فارسی غیراستاندارد بود، متن آن را در باکس روبه‌رو پیست کنید یا از اسکریپت 04_Tools/observatory_universal_ingestor.py در بستهٔ پشتیبان استفاده نمایید.',
+      t6PrevH3: 'پیش‌نمایش داده‌های پالایش‌شده (قابل ویرایش پیش از ثبت نهایی)',
+      t1Sub: 'تمام اعداد این بخش مستقیماً از جدول ممیزی BBS-5-vs-GB-Audit.csv و گزارش BBS-RC1-FA.pdf بارگذاری شده‌اند. برای مشاهدهٔ اثر ظرفیت بازرسی، افق زمانی و حذف شوک ۲۰۲۳، فیلترها را تغییر دهید.',
+      t3Sub: 'این ابزار قواعد تفکیک فرم گزارش‌دهی (کشف‌شده در Rev.2 و تثبیت‌شده در RC1) را به‌صورت آفلاین اجرا می‌کند: شعب بانک‌های خارجی (FFIEC 002) پیش از امتیازدهی جدا می‌شوند و بانک‌های CBLR به‌خاطر نبود RBC1RWAJ جریمه نمی‌شوند.',
+      t4Sub: 'دارای تمام کنترل‌های ضددستکاری: قفل غیرقابل‌تغییر هدف و تقویم، الزام استقلال بازبین (reviewer ≠ role)، ابطال تأیید در صورت تغییر تعریف سنجه (مانند پروندهٔ SVB) و تاریخچهٔ پیوستهٔ بازبینی‌ها.',
+      t5Sub: 'هر فایل از بسته‌های رصدخانه را انتخاب کنید تا اثر انگشت SHA-256 آن مستقیماً در مرورگر (با Web Crypto API و بدون ارسال به شبکه) محاسبه و با دفتر رسمی تطبیق داده شود.'
+    },
+    en: {
+      wizLabel: 'Your monitoring goal (e.g., "Assess bank fragility from financial statements" or "Audit post-warning organizational self-correction")',
+      t6Sub: 'Ingest financial data or supervisory cases via either offline path (direct file upload or raw text paste). The built-in refiner automatically normalizes numerals, extracts bilingual tables/labels, and opens an editable preview before committing.',
+      t6H3a: 'Path 1 — Direct Multi-Format File Upload',
+      t6H3b: 'Path 2 — Smart Raw Text / Table Paste Box',
+      t6RawPh: 'Paste full financial statements, Excel/Word tables, supervisory briefs, or key-value text (English or Persian) here...',
+      t6ModeOpt0: '1. Bank Financial Screening Data (Send to Tab 3 — CBLR / FFIEC 002)',
+      t6ModeOpt1: '2. Self-Correction & Enforcement Cases (Send to Tab 4 — 9-Module Ledger)',
+      t6PdfNote: 'PDF Note: .xlsx, .docx, and .csv files are parsed fully offline in your browser. For scanned (image-only) or complex-font PDFs, paste the text into the box or run 04_Tools/observatory_universal_ingestor.py from the supporting ZIP.',
+      t6PrevH3: 'Cleaned Data Preview (Editable Before Final Commit)',
+      t1Sub: 'All figures are loaded verbatim from BBS-5-vs-GB-Audit.csv and BBS-RC1-FA.pdf. Adjust horizon, inspection capacity, cohort, or 2023 exclusion below.',
+      t3Sub: 'Applies Rev.2 / RC1 reporting-form routing offline: foreign branches (FFIEC 002) are routed out before scoring, and CBLR banks are not penalized for missing RBC1RWAJ.',
+      t4Sub: 'Includes all tamper-evident controls: immutable target/schedule lock, independent reviewer check (reviewer != role), metric-change invalidation (SVB case), and append-only audit history.',
+      t5Sub: 'Select any Observatory archive or forecast file to compute its SHA-256 locally via Web Crypto API (zero network transfer) and verify against the official registry.'
+    }
+  }[CUR_LANG];
+  if($('wizLabel')) $('wizLabel').textContent = extraText.wizLabel;
+  setQ('#t6 > .card > p.muted', extraText.t6Sub);
+  const t6h3 = document.querySelectorAll('#t6 .two-col h3');
+  if(t6h3[0]) t6h3[0].textContent = extraText.t6H3a;
+  if(t6h3[1]) t6h3[1].textContent = extraText.t6H3b;
+  if($('ingRaw')) $('ingRaw').placeholder = extraText.t6RawPh;
+  if($('ingMode') && $('ingMode').options.length >= 2){
+    $('ingMode').options[0].textContent = extraText.t6ModeOpt0;
+    $('ingMode').options[1].textContent = extraText.t6ModeOpt1;
+  }
+  setQ('#t6 .callout.warn', extraText.t6PdfNote);
+  setQ('#ingPreviewCard h3', extraText.t6PrevH3);
+  setQ('#t1 > .card > p.muted', extraText.t1Sub);
+  setQ('#t3 > .card > p.muted', extraText.t3Sub);
+  setQ('#t4 > .card > p.muted', extraText.t4Sub);
+  const t5p = document.querySelectorAll('#t5 .card > p.muted');
+  if(t5p[0]) t5p[0].textContent = extraText.t5Sub;
+
+  renderWiz(CUR_WIZ_KEY);
+  try{ localStorage.setItem('bbs_scj_lang', CUR_LANG); }catch(_){}
+  showToast(CUR_LANG==='en' ? 'Language switched to English (LTR).' : 'زبان رصدخانه به فارسی (راست‌به‌چپ) تغییر یافت.', 'ok');
+}
+
+$('langFa').addEventListener('click', ()=>applyLanguage('fa'));
+$('langEn').addEventListener('click', ()=>applyLanguage('en'));
+try{
+  const savedLang = localStorage.getItem('bbs_scj_lang');
+  if(savedLang === 'en') applyLanguage('en');
+}catch(_){}
+
+// Init all views
+renderAudit();
+renderLinkFunnel();
+renderDockets();
+$('sDemo').click();
+$('bLoadReal').click();
+</script>
+</body>
+</html>
