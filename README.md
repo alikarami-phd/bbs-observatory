@@ -1,37 +1,49 @@
-# bbs-observatory (Version 1.1.3)
+# BBS-SCJ Global Behavioral Risk Observatory — December 2026 Edition (`v2026.12` / Unified RC1)
 
-**Pre-Registered Global Behavioral Risk Observatory — Candidate Passage Screener, 8-State 0–100 BBS/SCJ Scoring Rubric, Orthogonal Alert Fate Ledger, and Roster-Locked Prospective Evaluator**
+[[https://img.shields.io/badge/Live_Observatory-GitHub_Pages-0b6e4f?style=flat-square]](https://alikarami-phd.github.io/bbs-observatory/)
+[[https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25060425-1d4ed8?style=flat-square]](https://doi.org/10.5281/zenodo.25060425)
+[[https://img.shields.io/badge/Release-v2026.12_(Unified_RC1]-0f172a?style=flat-square)](https://github.com/alikarami-phd/bbs-observatory/releases/tag/v2026.12)
 
-`bbs-observatory` is the zero-dependency Python 3.10+ companion package to [`bbs-scj v2.0.0`](https://github.com/alikarami-phd/bbs-scj) (Zenodo Concept DOI: `10.5281/zenodo.25021020`). It operationalizes the pre-registered prospective pilot (10 publicly listed US and European banks) with:
-- **Baseline Cutoff & Publication:** March 31, 2027
-- **Exact 4-Quarter Observation Window:** April 1, 2027 – March 31, 2028 (enforced programmatically via `exact_four_quarter_horizon()`)
-- **Final Data-Lock & Scorecard Publication:** May 31, 2028 (61-day post-quarter filing buffer accommodating 40/45-day SEC Form 10-Q and EU Pillar 3 lags)
+> **Live Interactive Observatory (100% offline in your browser, English & Persian):**  
+> **[https://alikarami-phd.github.io/bbs-observatory/](https://alikarami-phd.github.io/bbs-observatory/)**
 
-## Core Methodological Safeguards
+## Overview
 
-1. **Zero Lookahead Bias & Separate Follow-Up Evidence (`schema.py`):** Baseline `documents` enforce `public_availability_date <= assessment_date` (`LookaheadBiasError`), while `post_alert_documents` stores auditable follow-up filings (e.g., June 2027 Form 8-K remediation proof) strictly dated after `assessment_date`.
-2. **Human-in-the-Loop Candidate Passage Screener (`extractor.py`):** Equipped with a resolution/termination filter, bidirectional negation guard (covering both negated breaches and candid admissions of missing stop-loss/review controls), domain-scoped guardrail binding (`equity/equities trading` vs. `CRE`), and separate disclosure transparency tiers (`T1/T2/T3`).
-3. **Unambiguous 8-State 0–100 Behavioral Score (`compute_bbs_scj_score`):** `15 pts` per verified active BBS dimension (`LOI`, `CRD`, `V_WR`, `tau_IS`; max `60 pts`) + additive SCJ deficit across 3 binary pillars (`not has_rationale`: `+10`, `not has_stop_loss`: `+15`, `not has_review_date`: `+15`; max `40 pts`), completely decoupled from disclosure candor.
-4. **Orthogonal Two-Column Alert Fate Ledger (`schema.py`):** Separates `interim_review_status` (`NONE_OPEN`, `POST_ALERT_REMEDIATION`, `INITIAL_ASSESSMENT_ERROR`) from `horizon_outcome_status` (`PENDING_HORIZON`, `CONFIRMED_ADVERSE_EVENT`, `NO_ADVERSE_EVENT`).
-5. **Deterministic Top-K Ranking & Roster-Locked Evaluation (`evaluator.py`):** `rank_and_select_top_k()` with median imputation and deterministic tie-breaking, plus locked 10-bank roster and locked Top-3 alert-set verification in `evaluate_matched_alert_comparison()`.
+**Version `v2026.12` (Unified RC1, published December 22, 2026)** is the current flagship release of the **BBS-SCJ Global Behavioral Risk Observatory**. It delivers a standalone, bilingual (English LTR / Persian RTL), 100% client-side web application (`index.html` / `BBS-SCJ-Observatory-Unified-RC1.html`) together with a verified supporting audit package (`BBS-SCJ-Observatory-RC1-Supporting-Package.zip`, including `SHA256SUMS.txt` and `observatory_universal_ingestor.py`).
 
-## Install and reproduce
+This release builds on the parent open-source engine [`bbs-scj` v2.0.0](https://github.com/alikarami-phd/bbs-scj) (Zenodo Concept DOI: `10.5281/zenodo.25021020`) and supersedes the earlier `v1.1.3` pilot layout while retaining the original Python 3.10+ package in `src/bbs_observatory/` for backward reproducibility.
 
-Use Python 3.10 or later. From the extracted project root run:
+## Key Features & Empirical Benchmarks (`v2026.12`)
 
-```sh
-python -m pip install .
-bbs-obs --version
-bbs-obs --pilot-roster
-python -m pip install ".[dev]"
-python -m pytest -q
-```
+- **Dual-Path Offline Data Ingestion:** Direct local parsing of `.xlsx`, `.docx`, `.csv`, `.tsv`, `.json`, `.txt`, and standard text `.pdf` files plus smart raw-text paste — feeding both the Financial Bank Screener and the 9-Module Behavioral Ledger with zero external data transmission.
+- **Guided Monitoring Wizard & Bilingual Interface:** Step-by-step indicator guidance with full English/Persian switching and mobile-responsive layout.
+- **Financial Early-Warning Audit (`BBS-5-vs-GB-Audit.csv`, 38 scenarios):** At a `0.5%` alert cap, `Combo`/`v5` retain `26/32` events (`98.99%` of assets, 0–12m) and `36/42` events (`98.85%` of assets vs. `4.33%` for GB, `p = 0.0039`, 0–24m); `v5` added `0` detections over `Combo` across `590–661` swaps.
+- **Enforcement & Self-Correction Ledger (`timing_by_docket.csv`, 52 official FDIC orders, 2016–2025):** Includes the transparent self-correction of `FDIC-24-0063b` (`CERT 15519` → `Citizens State Bank`, Buffalo TX, `CERT 12501`), raising `4.3 Core` ≥90-day recall on 26 prudential orders to `88.46%` (`23/26`). Among 12 banks starting below their leverage target, `11/12` had a ≥90-day Core warning, `3/12` (`25.00%`) met target at observation 1, and `2/12` (`16.67%`) sustained it across both checkpoints.
 
-Version 1.1.3 uses the same eligible banks for both indices and their standardization. The ranking output preserves a full-roster ledger and records missing fields, exclusions and the eligible bank IDs. A bank outside the common pool has null index values. Callers evaluating horizon outcomes can supply the frozen common IDs along with the full roster and locked alerts. See [the adopted amendment (12 December 2026) and worked Python example](PROTOCOL_AMENDMENT.md) for formulas, dates, scorecard denominators and migration of 1.1.2 analyses. The original protocol and the formatted author-adopted amendment are included in `protocol/`. The distribution ZIP also contains an installable wheel in `dist/`. An offline installation can use `python -m pip install --no-index dist/bbs_observatory-1.1.3-py3-none-any.whl`.
+## Pre-Registered 12-Quarter Prospective Calendar (`RC1 / F1`)
 
-## License
+- **Local `FQ3` Hash Lock:** `2026-12-21`
+- **First Prospective Baseline:** `2026-12-31`
+- **First `F1` Decision:** `2027-03-01`
+- **Last `F1` Decision:** `2029-11-29`
+- **ED&O Evaluation:** `2031-05-29`
+- **Failure Evaluation:** `2032-05-29`
 
-MIT License — Ali Karami, Ph.D. (ORCID: `0009-0009-7251-4194`), Soroush Heydarpour, and Fatemeh Mosaddegh (2026).
+## Archived Companion Python Package (`v1.1.3`)
 
-## Protocol & Scale Alignment
-See `PROTOCOL_ALIGNMENT.md` for the explicit Wave 1 vs. Wave 2 specification table and the scale-direction distinction between `bbs-observatory` (`bbs_scj_score`, higher = weaker) and `bbs-scj` (`scj_score`, higher = stronger).
+The `src/bbs_observatory/`, `protocol/`, and `tests/` directories preserve the earlier zero-dependency Python 3.10+ companion package (`v1.1.3`, Zenodo DOI `10.5281/zenodo.25115805`) implementing the initial 10-bank 4-quarter pilot specification (baseline `2027-03-31`, observation window `2027-04-01` to `2028-03-31`), including zero-lookahead schema guards, human-in-the-loop candidate passage screening, and the 8-state 0–100 BBS/SCJ scoring rubric. It is kept intact here for full historical reproducibility.
+
+## Authors, Citation & Attribution
+
+**Authors:**  
+- **Ali Karami** ([ORCID: 0009-0009-7251-4194](https://orcid.org/0009-0009-7251-4194)) — Central Bank of Iran  
+- **Soroush Heydarpour** — Central Bank of Iran  
+- **Fatemeh Mosadegh** — Central Bank of Iran  
+
+**How to Cite:**  
+Use GitHub's **Cite this repository** button (`CITATION.cff`) or cite the permanent Zenodo Concept DOI:  
+> Karami, A., Heydarpour, S., & Mosadegh, F. (2026). *BBS-SCJ Global Behavioral Risk Observatory — December 2026 Edition (Unified RC1)* (Version v2026.12). Zenodo. https://doi.org/10.5281/zenodo.25060425
+
+Attribution to the authors and DOI is required for any academic, analytical, or derivative use under the repository license.
+
+*Disclaimer: This repository is an independent academic research instrument analyzing public filings. It does not constitute investment advice, credit ratings, or official positions of the Central Bank of Iran.*
