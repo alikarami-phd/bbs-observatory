@@ -1,8 +1,7 @@
 # BBS-SCJ Global Behavioral Risk Observatory — December 2026 Edition (`v2026.12` / Unified RC1)
 
-[[https://img.shields.io/badge/Live_Observatory-GitHub_Pages-0b6e4f?style=flat-square]](https://alikarami-phd.github.io/bbs-observatory/)
-[[https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25060425-1d4ed8?style=flat-square]](https://doi.org/10.5281/zenodo.25060425)
-[[https://img.shields.io/badge/Release-v2026.12_(Unified_RC1]-0f172a?style=flat-square)](https://github.com/alikarami-phd/bbs-observatory/releases/tag/v2026.12)
+**[Live Observatory](https://alikarami-phd.github.io/bbs-observatory/)** · **[Zenodo DOI: 10.5281/zenodo.25060425](https://doi.org/10.5281/zenodo.25060425)** · **[Release v2026.12](https://github.com/alikarami-phd/bbs-observatory/releases/tag/v2026.12)**
+
 
 > **Live Interactive Observatory (100% offline in your browser, English & Persian):**  
 > **[https://alikarami-phd.github.io/bbs-observatory/](https://alikarami-phd.github.io/bbs-observatory/)**
